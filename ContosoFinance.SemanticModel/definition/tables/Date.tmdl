@@ -1,0 +1,64 @@
+table Date
+	lineageTag: 5b7f2618-53e1-4d87-9efc-bb874bd7ee7f
+	dataCategory: Time
+
+	column Date
+		isUnique
+		formatString: Short Date
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+	column Year
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year]
+
+	column Quarter
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Quarter]
+
+	column Month
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+		sortByColumn: 'Month Number'
+
+	column 'Month Name'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Name]
+		sortByColumn: 'Month Number'
+
+	column 'Month Number'
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month Number]
+
+	column 'Year Month'
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Year Month]
+
+	partition Date = calculated
+		mode: import
+		source =
+				VAR MinD = MIN ( MIN ( FactSales[OrderDate] ), MIN ( FactBudget[MonthStart] ) )
+				VAR MaxD = MAX ( MAX ( FactSales[OrderDate] ), MAX ( FactBudget[MonthStart] ) )
+				VAR StartD = DATE ( YEAR ( MinD ), 1, 1 )
+				VAR EndD = DATE ( YEAR ( MaxD ), 12, 31 )
+				RETURN
+				ADDCOLUMNS (
+				    CALENDAR ( StartD, EndD ),
+				    "Year", YEAR ( [Date] ),
+				    "Quarter", "Q" & FORMAT ( [Date], "Q" ),
+				    "Month", FORMAT ( [Date], "MMM" ),
+				    "Month Name", FORMAT ( [Date], "MMMM" ),
+				    "Month Number", MONTH ( [Date] ),
+				    "Year Month", FORMAT ( [Date], "YYYY-MM" )
+				)
+

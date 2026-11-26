@@ -7,20 +7,20 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["DimCustomer","DimProduct","DimRegion","FactBudget","FactSales"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
 ref table DimCustomer
 ref table DimProduct
 ref table DimRegion
 ref table FactBudget
-ref table DateTableTemplate_8e08d4d4-eccb-40aa-b97e-24b1b8ff6b1f
-ref table LocalDateTable_21f30ecd-0794-4440-82e6-86b01ba8c4d8
 ref table FactSales
-ref table LocalDateTable_90593223-7a4d-4002-a4b4-a2aa4f3b232d
+ref table Date
+ref table DimCategory
+ref table _Measures
 
 ref cultureInfo en-US
 

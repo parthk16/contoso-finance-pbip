@@ -1,0 +1,84 @@
+table _Measures
+	lineageTag: 73b3227a-ad96-4be2-a069-735ee6c48043
+
+	/// Total sales revenue from FactSales.
+	measure 'Total Sales' = SUM ( FactSales[SalesAmount] )
+		formatString: "$"#,##0
+		displayFolder: 01 Sales
+		lineageTag: 9dbca6af-5eef-458d-b6de-8862df9e7fbb
+
+	/// Total cost of goods sold from FactSales.
+	measure 'Total Cost' = SUM ( FactSales[CostAmount] )
+		formatString: "$"#,##0
+		displayFolder: 01 Sales
+		lineageTag: c37c9403-4848-4235-b1a3-1e2f17d10cb6
+
+	/// Total Sales less Total Cost.
+	measure 'Gross Margin' = [Total Sales] - [Total Cost]
+		formatString: "$"#,##0
+		displayFolder: 01 Sales
+		lineageTag: 14671f6d-992e-43b4-b6e6-636a2979870d
+
+	/// Gross Margin as a percentage of Total Sales.
+	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Total Sales] )
+		formatString: 0.0%
+		displayFolder: 01 Sales
+		lineageTag: 29a6d6dc-e43c-4d55-b582-5d47ac3fe4ae
+
+	/// Count of distinct sales orders.
+	measure Orders = DISTINCTCOUNT ( FactSales[OrderID] )
+		formatString: #,##0
+		displayFolder: 01 Sales
+		lineageTag: 0668d772-2764-4e82-b540-4ed93dbc5e72
+
+	/// Average revenue per order, Total Sales divided by Orders.
+	measure 'Avg Order Value' = DIVIDE ( [Total Sales], [Orders] )
+		formatString: "$"#,##0.00
+		displayFolder: 01 Sales
+		lineageTag: cfdccb0d-cf9e-4bf9-9944-6ab5ecb03c74
+
+	/// Budgeted sales from FactBudget, at month and product category grain.
+	measure 'Budget Sales' = SUM ( FactBudget[BudgetSales] )
+		formatString: "$"#,##0
+		displayFolder: 02 Budget
+		lineageTag: 0eb1cc57-7920-42b0-86b8-967a64489ca7
+
+	/// Total Sales less Budget Sales; positive means ahead of budget.
+	measure 'Budget Variance' = [Total Sales] - [Budget Sales]
+		formatString: "$"#,##0
+		displayFolder: 03 Variance
+		lineageTag: b67b893c-2ae9-4664-a05f-621eedb6325a
+
+	/// Budget Variance as a percentage of Budget Sales.
+	measure 'Budget Variance %' = DIVIDE ( [Budget Variance], [Budget Sales] )
+		formatString: 0.0%
+		displayFolder: 03 Variance
+		lineageTag: f12a493a-453d-40fd-aabd-6ff7eae23e0a
+
+	/// Total Sales for the equivalent period in the prior year.
+	measure 'Sales PY' = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: "$"#,##0
+		displayFolder: 04 Time Intelligence
+		lineageTag: e1471019-5635-4958-88ba-99284a5f7f6d
+
+	/// Year over year growth in Total Sales versus Sales PY.
+	measure 'Sales YoY %' = DIVIDE ( [Total Sales] - [Sales PY], [Sales PY] )
+		formatString: 0.0%
+		displayFolder: 04 Time Intelligence
+		lineageTag: 4357045a-553c-48df-b0a2-ff5bd14f5694
+
+	/// Total Sales accumulated from the start of the calendar year to the current date context.
+	measure 'Sales YTD' = CALCULATE ( [Total Sales], DATESYTD ( 'Date'[Date] ) )
+		formatString: "$"#,##0
+		displayFolder: 04 Time Intelligence
+		lineageTag: da1118f2-a57d-4ed1-9249-ce709ee2a542
+
+	column Value
+		isHidden
+		isNameInferred
+		sourceColumn: [Value]
+
+	partition _Measures = calculated
+		mode: import
+		source = { BLANK() }
+

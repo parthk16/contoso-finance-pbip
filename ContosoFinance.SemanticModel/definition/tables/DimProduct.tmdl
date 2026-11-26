@@ -3,6 +3,7 @@ table DimProduct
 
 	column ProductKey
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 0bdd41c6-d667-428e-9dbd-e5e44f0369c1
 		summarizeBy: none
@@ -44,6 +45,7 @@ table DimProduct
 
 	column Category
 		dataType: string
+		isHidden
 		lineageTag: 6f7d6a3f-6a0a-45f6-abc0-678cabff799e
 		summarizeBy: none
 		sourceColumn: Category
@@ -52,6 +54,7 @@ table DimProduct
 
 	column ListPrice
 		dataType: double
+		formatString: "$"#,##0.00
 		lineageTag: 76a57afa-b604-4001-97c1-2fd1ff8c3f8c
 		summarizeBy: none
 		sourceColumn: ListPrice
@@ -62,6 +65,7 @@ table DimProduct
 
 	column StandardCost
 		dataType: double
+		formatString: "$"#,##0.00
 		lineageTag: 49a2a43a-4681-4eb2-bca9-3821cb3cefdf
 		summarizeBy: none
 		sourceColumn: StandardCost

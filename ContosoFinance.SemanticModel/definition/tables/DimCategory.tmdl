@@ -1,0 +1,18 @@
+table DimCategory
+	lineageTag: 57bcbff6-c834-4262-99eb-8710b92e3887
+
+	column Category
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Category]
+
+	partition DimCategory = calculated
+		mode: import
+		source =
+				DISTINCT (
+				    UNION (
+				        SELECTCOLUMNS ( DimProduct, "Category", DimProduct[Category] ),
+				        SELECTCOLUMNS ( FactBudget, "Category", FactBudget[ProductCategory] )
+				    )
+				)
+

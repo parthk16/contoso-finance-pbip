@@ -3,15 +3,11 @@ table FactBudget
 
 	column MonthStart
 		dataType: dateTime
-		formatString: Long Date
+		isHidden
+		formatString: Short Date
 		lineageTag: aeb54bfe-761d-4cc3-af2f-ae4ffa81c11d
 		summarizeBy: none
 		sourceColumn: MonthStart
-
-		variation Variation
-			isDefault
-			relationship: 2f7c2f2c-2fe0-47a7-b8e0-7b50c19f8cf9
-			defaultHierarchy: LocalDateTable_21f30ecd-0794-4440-82e6-86b01ba8c4d8.'Date Hierarchy'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -19,6 +15,7 @@ table FactBudget
 
 	column RegionKey
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 40a1fb3f-155c-4635-8453-ae8c28fe53e8
 		summarizeBy: none
@@ -28,6 +25,7 @@ table FactBudget
 
 	column ProductCategory
 		dataType: string
+		isHidden
 		lineageTag: b69c8fad-10e4-4616-bc90-48fb6952aea0
 		summarizeBy: none
 		sourceColumn: ProductCategory
@@ -36,6 +34,7 @@ table FactBudget
 
 	column BudgetSales
 		dataType: double
+		formatString: "$"#,##0
 		lineageTag: 9d822f25-4c28-48d8-94ea-d124a5cba2da
 		summarizeBy: sum
 		sourceColumn: BudgetSales
@@ -46,6 +45,7 @@ table FactBudget
 
 	column BudgetCost
 		dataType: double
+		formatString: "$"#,##0
 		lineageTag: f2f6b4cb-0eb5-4d5c-98da-02f1acd4d004
 		summarizeBy: sum
 		sourceColumn: BudgetCost
