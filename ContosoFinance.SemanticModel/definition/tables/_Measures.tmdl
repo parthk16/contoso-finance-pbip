@@ -90,6 +90,20 @@ table _Measures
 		displayFolder: 04 Time Intelligence
 		lineageTag: da1118f2-a57d-4ed1-9249-ce709ee2a542
 
+	/// Region's share of Total Sales across the regions currently selected, not the whole company.
+	measure 'Region Share' =
+			// Region's share of the sales currently selected.
+			// ALLSELECTED removes the region filter coming from the row of the visual
+			// but honours slicer and page-level selections, so the column totals 100%
+			// of what the user is actually looking at.
+			VAR RegionSales = [Total Sales]
+			VAR SelectedSales = CALCULATE ( [Total Sales], ALLSELECTED ( DimRegion ) )
+			RETURN
+			    DIVIDE ( RegionSales, SelectedSales )
+		formatString: 0.0%
+		displayFolder: 05 Ratios
+		lineageTag: 1d27b11e-dd06-40a3-96d0-5414c6467d6b
+
 	column Value
 		isHidden
 		lineageTag: 5e872aa8-1ff0-4bbe-bfb3-24da4f260e20

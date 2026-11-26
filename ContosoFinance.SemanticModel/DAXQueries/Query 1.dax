@@ -1,15 +1,15 @@
 DEFINE
-    // Test 1: the measure must equal a raw sum over the whole fact table.
+    // ---- Test 1: Total Sales must equal a raw sum over the whole fact table.
     VAR RawSalesTotal = SUMX ( ALL ( FactSales ), FactSales[SalesAmount] )
     VAR MeasureSalesTotal = CALCULATE ( [Total Sales], ALL () )
     VAR Test1Pass = ABS ( MeasureSalesTotal - RawSalesTotal ) < 0.005
 
-    // Test 2: year-to-date on the last day of 2025 must equal the full 2025 total.
-    VAR YtdAtDec2025 = CALCULATE ( [Sales YTD], 'Date'[Date] = DATE ( 2025, 12, 31 ) )
+    // ---- Test 2: year-to-date on the last day of 2025 must equal the full 2025 total.
     VAR Sales2025 = CALCULATE ( [Total Sales], 'Date'[Year] = 2025 )
+    VAR YtdAtDec2025 = CALCULATE ( [Sales YTD], 'Date'[Date] = DATE ( 2025, 12, 31 ) )
     VAR Test2Pass = ABS ( YtdAtDec2025 - Sales2025 ) < 0.005
 
-    // Test 3: the seeded West shortfall in Q3 2026 must be worse than -5%.
+    // ---- Test 3: the seeded West shortfall in Q3 2026 must be worse than -5%.
     VAR WestQ3Var =
         CALCULATE (
             [Budget Variance %],
@@ -18,6 +18,16 @@ DEFINE
             'Date'[Quarter] = "Q3"
         )
     VAR Test3Pass = WestQ3Var < -0.05
+
+    // ---- Test 4: Gross Margin % must agree with the raw fact columns.
+    // Expected is derived from FactSales directly, bypassing the measure chain
+    // (Gross Margin -> Total Cost -> Total Sales -> SafeRatio), so this checks
+    // the whole chain rather than restating the measure's own definition.
+    VAR RawSales2026 = CALCULATE ( SUM ( FactSales[SalesAmount] ), 'Date'[Year] = 2026 )
+    VAR RawCost2026  = CALCULATE ( SUM ( FactSales[CostAmount] ),  'Date'[Year] = 2026 )
+    VAR ExpectedGM2026 = DIVIDE ( RawSales2026 - RawCost2026, RawSales2026 )
+    VAR ActualGM2026 = CALCULATE ( [Gross Margin %], 'Date'[Year] = 2026 )
+    VAR Test4Pass = ABS ( ActualGM2026 - ExpectedGM2026 ) < 0.0000001
 
 EVALUATE
 UNION (
@@ -36,7 +46,13 @@ UNION (
     ROW (
         "Test", "3. Budget Variance % for West in Q3 2026 < -5%",
         "Expected", "< -5.0%",
-        "Actual", FORMAT ( WestQ3Var, "0.0%" ),
+        "Actual", FORMAT ( WestQ3Var, "0.000%" ),
         "Result", IF ( Test3Pass, "PASS", "FAIL" )
+    ),
+    ROW (
+        "Test", "4. Gross Margin % 2026 = raw ( Sales - Cost ) / Sales",
+        "Expected", FORMAT ( ExpectedGM2026, "0.00000000%" ),
+        "Actual", FORMAT ( ActualGM2026, "0.00000000%" ),
+        "Result", IF ( Test4Pass, "PASS", "FAIL" )
     )
 )
