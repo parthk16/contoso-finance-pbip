@@ -1,0 +1,20 @@
+/// Variance of actual against budget, as a ratio
+function VariancePct =
+		/// Returns the variance of actual against budget as a ratio: (actual - budget) / budget.
+		/// Returns BLANK when budget is zero or blank, so a zero budget never raises a divide by zero error.
+		/// actual: the actual value, for example Total Sales.
+		/// budget: the budgeted value to compare against, for example Budget Sales.
+		( actual : NUMERIC, budget : NUMERIC ) =>
+		        DIVIDE ( actual - budget, budget )
+	lineageTag: 58381a6f-ec34-4713-bb04-bbecae026086
+
+/// Numerator divided by denominator, BLANK when the denominator is zero
+function SafeRatio =
+		/// Returns numerator divided by denominator.
+		/// Returns BLANK when denominator is zero or blank, instead of raising a divide by zero error.
+		/// numerator: the value to divide.
+		/// denominator: the value to divide by.
+		( numerator : NUMERIC, denominator : NUMERIC ) =>
+		        DIVIDE ( numerator, denominator )
+	lineageTag: 97b10d56-e196-4749-a016-2e728b43b27e
+

@@ -20,7 +20,7 @@ table _Measures
 		lineageTag: 14671f6d-992e-43b4-b6e6-636a2979870d
 
 	/// Gross Margin as a percentage of Total Sales.
-	measure 'Gross Margin %' = DIVIDE ( [Gross Margin], [Total Sales] )
+	measure 'Gross Margin %' = SafeRatio ( [Gross Margin], [Total Sales] )
 		formatString: 0.0%
 		displayFolder: 01 Sales
 		lineageTag: 29a6d6dc-e43c-4d55-b582-5d47ac3fe4ae
@@ -50,7 +50,7 @@ table _Measures
 		lineageTag: b67b893c-2ae9-4664-a05f-621eedb6325a
 
 	/// Budget Variance as a percentage of Budget Sales.
-	measure 'Budget Variance %' = DIVIDE ( [Budget Variance], [Budget Sales] )
+	measure 'Budget Variance %' = VariancePct ( [Total Sales], [Budget Sales] )
 		formatString: 0.0%
 		displayFolder: 03 Variance
 		lineageTag: f12a493a-453d-40fd-aabd-6ff7eae23e0a
@@ -62,7 +62,24 @@ table _Measures
 		lineageTag: e1471019-5635-4958-88ba-99284a5f7f6d
 
 	/// Year over year growth in Total Sales versus Sales PY.
-	measure 'Sales YoY %' = DIVIDE ( [Total Sales] - [Sales PY], [Sales PY] )
+	measure 'Sales YoY %' =
+			// Year-over-year growth in Total Sales.
+			// Compares whatever period is in context against the same period one year earlier.
+			//
+			// Sales this period, under the current filter context.
+			VAR CurrentSales = [Total Sales]
+			//
+			// Sales for the same period last year. [Sales PY] applies SAMEPERIODLASTYEAR
+			// over 'Date'[Date], which shifts every date in context back exactly one year.
+			VAR PriorYearSales = [Sales PY]
+			//
+			// Absolute change, kept as its own variable so the ratio below reads cleanly.
+			VAR Change = CurrentSales - PriorYearSales
+			//
+			// DIVIDE returns BLANK instead of an error when there is no prior-year base:
+			// the first year of data, or any period with no comparable sales.
+			RETURN
+			    DIVIDE ( Change, PriorYearSales )
 		formatString: 0.0%
 		displayFolder: 04 Time Intelligence
 		lineageTag: 4357045a-553c-48df-b0a2-ff5bd14f5694
@@ -75,6 +92,7 @@ table _Measures
 
 	column Value
 		isHidden
+		lineageTag: 5e872aa8-1ff0-4bbe-bfb3-24da4f260e20
 		isNameInferred
 		sourceColumn: [Value]
 

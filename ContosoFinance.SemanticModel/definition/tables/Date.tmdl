@@ -5,28 +5,33 @@ table Date
 	column Date
 		isUnique
 		formatString: Short Date
+		lineageTag: b42ef4e2-6f16-47df-95b2-f916ca9f795d
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Date]
 
 	column Year
 		formatString: 0
+		lineageTag: 1e8f33d6-73ad-49cb-8c43-c2c77c88a3f3
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year]
 
 	column Quarter
+		lineageTag: db3c3586-7477-4364-8b18-4e87ce9a6cb0
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Quarter]
 
 	column Month
+		lineageTag: 6bddf321-cf0d-4d42-8a21-d985cd7db058
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month]
 		sortByColumn: 'Month Number'
 
 	column 'Month Name'
+		lineageTag: b50d85e7-6d95-4723-aacc-82658c863fc5
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month Name]
@@ -35,11 +40,13 @@ table Date
 	column 'Month Number'
 		isHidden
 		formatString: 0
+		lineageTag: 140c3fbd-421f-420a-b328-62c9b2616061
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Month Number]
 
 	column 'Year Month'
+		lineageTag: e742e1b1-25fa-4d26-be78-1191a49f11f8
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year Month]

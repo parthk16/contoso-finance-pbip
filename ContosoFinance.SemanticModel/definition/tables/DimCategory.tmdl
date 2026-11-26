@@ -2,6 +2,7 @@ table DimCategory
 	lineageTag: 57bcbff6-c834-4262-99eb-8710b92e3887
 
 	column Category
+		lineageTag: 1bf334a0-d022-46ad-a49e-ab0d644504d9
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Category]

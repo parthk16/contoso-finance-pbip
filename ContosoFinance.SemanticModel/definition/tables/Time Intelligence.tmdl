@@ -1,0 +1,40 @@
+table 'Time Intelligence'
+	lineageTag: 5c06930b-a727-47ed-a58e-7f59fb4a961f
+
+	/// Time intelligence calculations that apply to any explicit measure, driven by the Date table.
+	calculationGroup
+		precedence: 10
+
+		/// The selected measure with no time shift applied.
+		calculationItem Current = SELECTEDMEASURE ()
+
+		/// The selected measure for the equivalent period in the prior year.
+		calculationItem PY = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+		/// Absolute change in the selected measure versus the prior year.
+		calculationItem YoY = SELECTEDMEASURE () - CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+
+		/// Percentage change in the selected measure versus the prior year.
+		calculationItem 'YoY %' =
+				VAR Cur = SELECTEDMEASURE ()
+				VAR Prior = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+				RETURN
+				    DIVIDE ( Cur - Prior, Prior )
+
+			formatStringDefinition = "0.0%"
+
+		/// The selected measure accumulated from the start of the calendar year.
+		calculationItem YTD = CALCULATE ( SELECTEDMEASURE (), DATESYTD ( 'Date'[Date] ) )
+
+		/// The selected measure accumulated from the start of the month.
+		calculationItem MTD = CALCULATE ( SELECTEDMEASURE (), DATESMTD ( 'Date'[Date] ) )
+
+		/// The selected measure over the trailing twelve months ending at the last date in context.
+		calculationItem 'Rolling 12M' = CALCULATE ( SELECTEDMEASURE (), DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
+
+	column Period
+		dataType: string
+		lineageTag: 05e91d3f-db1d-402d-af56-d5dfaddabb90
+
+	partition 'Partition_Time Intelligence' = calculationGroup
+

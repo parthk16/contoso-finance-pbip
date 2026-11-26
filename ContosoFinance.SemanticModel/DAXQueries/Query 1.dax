@@ -1,0 +1,42 @@
+DEFINE
+    // Test 1: the measure must equal a raw sum over the whole fact table.
+    VAR RawSalesTotal = SUMX ( ALL ( FactSales ), FactSales[SalesAmount] )
+    VAR MeasureSalesTotal = CALCULATE ( [Total Sales], ALL () )
+    VAR Test1Pass = ABS ( MeasureSalesTotal - RawSalesTotal ) < 0.005
+
+    // Test 2: year-to-date on the last day of 2025 must equal the full 2025 total.
+    VAR YtdAtDec2025 = CALCULATE ( [Sales YTD], 'Date'[Date] = DATE ( 2025, 12, 31 ) )
+    VAR Sales2025 = CALCULATE ( [Total Sales], 'Date'[Year] = 2025 )
+    VAR Test2Pass = ABS ( YtdAtDec2025 - Sales2025 ) < 0.005
+
+    // Test 3: the seeded West shortfall in Q3 2026 must be worse than -5%.
+    VAR WestQ3Var =
+        CALCULATE (
+            [Budget Variance %],
+            DimRegion[RegionName] = "West",
+            'Date'[Year] = 2026,
+            'Date'[Quarter] = "Q3"
+        )
+    VAR Test3Pass = WestQ3Var < -0.05
+
+EVALUATE
+UNION (
+    ROW (
+        "Test", "1. Total Sales = SUM ( FactSales[SalesAmount] )",
+        "Expected", FORMAT ( RawSalesTotal, "$#,##0.00" ),
+        "Actual", FORMAT ( MeasureSalesTotal, "$#,##0.00" ),
+        "Result", IF ( Test1Pass, "PASS", "FAIL" )
+    ),
+    ROW (
+        "Test", "2. Sales YTD at 2025-12-31 = Total Sales for 2025",
+        "Expected", FORMAT ( Sales2025, "$#,##0.00" ),
+        "Actual", FORMAT ( YtdAtDec2025, "$#,##0.00" ),
+        "Result", IF ( Test2Pass, "PASS", "FAIL" )
+    ),
+    ROW (
+        "Test", "3. Budget Variance % for West in Q3 2026 < -5%",
+        "Expected", "< -5.0%",
+        "Actual", FORMAT ( WestQ3Var, "0.0%" ),
+        "Result", IF ( Test3Pass, "PASS", "FAIL" )
+    )
+)

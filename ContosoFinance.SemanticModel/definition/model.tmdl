@@ -1,6 +1,7 @@
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
 	sourceQueryCulture: en-US
 	valueFilterBehavior: independent
 	dataAccessOptions
@@ -11,7 +12,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_QueryOrder = ["DimCustomer","DimProduct","DimRegion","FactBudget","FactSales"]
 
-annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
+annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling","DaxQueryView_Desktop"]
 
 ref table DimCustomer
 ref table DimProduct
@@ -21,6 +22,7 @@ ref table FactSales
 ref table Date
 ref table DimCategory
 ref table _Measures
+ref table 'Time Intelligence'
 
 ref cultureInfo en-US
 
