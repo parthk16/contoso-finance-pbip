@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ContosoFinance"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2398c2df-383e-4c78-bf47-27219292fd2f"
+  }
+}

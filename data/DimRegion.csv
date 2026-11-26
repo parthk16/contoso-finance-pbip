@@ -1,0 +1,9 @@
+RegionKey,RegionCode,RegionName,Area
+1,AM-W,West,Americas
+2,AM-E,East,Americas
+3,AM-L,Latin America,Americas
+4,EM-N,Northern Europe,EMEA
+5,EM-C,Central Europe,EMEA
+6,EM-S,Southern Europe & Middle East,EMEA
+7,AP-A,ANZ,APAC
+8,AP-S,North & Southeast Asia,APAC

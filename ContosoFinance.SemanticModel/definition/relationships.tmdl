@@ -1,0 +1,26 @@
+relationship 2f7c2f2c-2fe0-47a7-b8e0-7b50c19f8cf9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactBudget.MonthStart
+	toColumn: LocalDateTable_21f30ecd-0794-4440-82e6-86b01ba8c4d8.Date
+
+relationship AutoDetected_dc3068ea-4fd1-476f-bf8d-2c6ff2dc15fc
+	fromColumn: FactBudget.RegionKey
+	toColumn: DimRegion.RegionKey
+
+relationship af0f73cf-9d07-4ae4-bbad-27bd026e13ab
+	joinOnDateBehavior: datePartOnly
+	fromColumn: FactSales.OrderDate
+	toColumn: LocalDateTable_90593223-7a4d-4002-a4b4-a2aa4f3b232d.Date
+
+relationship AutoDetected_ec330fbe-71f5-4288-913b-9132d771f808
+	fromColumn: FactSales.CustomerKey
+	toColumn: DimCustomer.CustomerKey
+
+relationship AutoDetected_4b4153b2-b9f9-42aa-be8f-650f240ac45f
+	fromColumn: FactSales.ProductKey
+	toColumn: DimProduct.ProductKey
+
+relationship AutoDetected_0c95f8ae-0614-4899-a0e2-541499b4496a
+	fromColumn: FactSales.RegionKey
+	toColumn: DimRegion.RegionKey
+

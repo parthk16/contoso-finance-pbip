@@ -1,0 +1,68 @@
+table FactBudget
+	lineageTag: 3ce65af7-5d4c-448b-9c78-60c3a361cf47
+
+	column MonthStart
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: aeb54bfe-761d-4cc3-af2f-ae4ffa81c11d
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		variation Variation
+			isDefault
+			relationship: 2f7c2f2c-2fe0-47a7-b8e0-7b50c19f8cf9
+			defaultHierarchy: LocalDateTable_21f30ecd-0794-4440-82e6-86b01ba8c4d8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column RegionKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 40a1fb3f-155c-4635-8453-ae8c28fe53e8
+		summarizeBy: none
+		sourceColumn: RegionKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductCategory
+		dataType: string
+		lineageTag: b69c8fad-10e4-4616-bc90-48fb6952aea0
+		summarizeBy: none
+		sourceColumn: ProductCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column BudgetSales
+		dataType: double
+		lineageTag: 9d822f25-4c28-48d8-94ea-d124a5cba2da
+		summarizeBy: sum
+		sourceColumn: BudgetSales
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BudgetCost
+		dataType: double
+		lineageTag: f2f6b4cb-0eb5-4d5c-98da-02f1acd4d004
+		summarizeBy: sum
+		sourceColumn: BudgetCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition FactBudget = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\POC\ContosoFinance\data\FactBudget.csv"),[Delimiter=",", Columns=5, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"MonthStart", type date}, {"RegionKey", Int64.Type}, {"ProductCategory", type text}, {"BudgetSales", type number}, {"BudgetCost", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

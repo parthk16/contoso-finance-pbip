@@ -1,0 +1,121 @@
+ProductKey,SKU,ProductName,Brand,Subcategory,Category,ListPrice,StandardCost
+1,C1-01-001,Tailspin 13-inch Ultrabook,Tailspin,Laptops,Computers,710.99,536.12
+2,C1-01-002,Contoso 14-inch Laptop,Contoso,Laptops,Computers,1143.99,851.08
+3,C1-01-003,Litware 15-inch Laptop,Litware,Laptops,Computers,1448.99,1079.32
+4,C1-01-004,Litware 16-inch Creator Laptop,Litware,Laptops,Computers,1795.99,1274.21
+5,C1-01-005,Proseware 17-inch Gaming Laptop,Proseware,Laptops,Computers,1929.99,1416.49
+6,C1-01-006,Litware 2-in-1 Convertible,Litware,Laptops,Computers,2458.99,1741.17
+7,C1-02-001,Northwind Mini PC,Northwind,Desktops,Computers,587.99,425.54
+8,C1-02-002,Adventure Works Tower Desktop,Adventure Works,Desktops,Computers,908.99,631.06
+9,C1-02-003,Tailspin All-in-One 24-inch,Tailspin,Desktops,Computers,1033.99,721.14
+10,C1-02-004,Fabrikam All-in-One 27-inch,Fabrikam,Desktops,Computers,1408.99,957.74
+11,C1-02-005,Northwind Workstation,Northwind,Desktops,Computers,1631.99,1103.27
+12,C1-02-006,Adventure Works Gaming Desktop,Adventure Works,Desktops,Computers,1764.99,1195.06
+13,C1-03-001,Northwind 24-inch FHD Monitor,Northwind,Monitors,Computers,183.99,126.01
+14,C1-03-002,Litware 27-inch QHD Monitor,Litware,Monitors,Computers,448.99,296.28
+15,C1-03-003,Tailspin 27-inch 4K Monitor,Tailspin,Monitors,Computers,685.99,450.89
+16,C1-03-004,Proseware 32-inch 4K Monitor,Proseware,Monitors,Computers,827.99,585.88
+17,C1-03-005,Fabrikam 34-inch Ultrawide Monitor,Fabrikam,Monitors,Computers,924.99,637.00
+18,C1-03-006,Proseware Portable 15-inch Monitor,Proseware,Monitors,Computers,1064.99,712.33
+19,C1-04-001,Litware 8-inch Tablet,Litware,Tablets,Computers,426.99,288.24
+20,C1-04-002,Litware 10-inch Tablet,Litware,Tablets,Computers,543.99,391.48
+21,C1-04-003,Tailspin 11-inch Tablet Pro,Tailspin,Tablets,Computers,765.99,528.61
+22,C1-04-004,Fabrikam 12-inch Tablet Pro,Fabrikam,Tablets,Computers,870.99,618.62
+23,C1-04-005,Fabrikam Rugged Tablet,Fabrikam,Tablets,Computers,1113.99,756.58
+24,C1-04-006,Northwind Kids Tablet,Northwind,Tablets,Computers,1278.99,895.42
+25,C2-01-001,Wingtip Smartphone 6.1-inch,Wingtip,Smartphones,Phones,478.99,334.68
+26,C2-01-002,Adventure Works Smartphone 6.7-inch,Adventure Works,Smartphones,Phones,641.99,451.01
+27,C2-01-003,Litware Smartphone Lite,Litware,Smartphones,Phones,706.99,521.69
+28,C2-01-004,Wingtip Smartphone Pro,Wingtip,Smartphones,Phones,857.99,593.62
+29,C2-01-005,Contoso Foldable Smartphone,Contoso,Smartphones,Phones,1161.99,799.78
+30,C2-01-006,Litware Rugged Smartphone,Litware,Smartphones,Phones,1291.99,906.98
+31,C2-02-001,Fabrikam Smartwatch 41mm,Fabrikam,Smartwatches,Phones,245.99,153.49
+32,C2-02-002,Adventure Works Smartwatch 45mm,Adventure Works,Smartwatches,Phones,354.99,222.57
+33,C2-02-003,Tailspin Sport Smartwatch,Tailspin,Smartwatches,Phones,459.99,286.04
+34,C2-02-004,Litware Smartwatch LTE,Litware,Smartwatches,Phones,482.99,286.84
+35,C2-02-005,Litware Kids Smartwatch,Litware,Smartwatches,Phones,625.99,385.34
+36,C2-02-006,Proseware Outdoor Smartwatch,Proseware,Smartwatches,Phones,747.99,463.26
+37,C2-03-001,Wingtip Fitness Band,Wingtip,Fitness Trackers,Phones,76.99,43.20
+38,C2-03-002,Adventure Works Fitness Band HR,Adventure Works,Fitness Trackers,Phones,95.99,53.98
+39,C2-03-003,Litware Sleep Tracker Ring,Litware,Fitness Trackers,Phones,124.99,69.53
+40,C2-03-004,Northwind Swim Tracker,Northwind,Fitness Trackers,Phones,164.99,86.81
+41,C2-03-005,Wingtip Clip Activity Tracker,Wingtip,Fitness Trackers,Phones,190.99,101.57
+42,C2-03-006,Fabrikam Fitness Band GPS,Fabrikam,Fitness Trackers,Phones,219.99,116.55
+43,C3-01-001,Adventure Works Wireless Earbuds,Adventure Works,Headphones,Audio,91.99,49.94
+44,C3-01-002,Contoso Noise-Cancelling Headphones,Contoso,Headphones,Audio,142.99,71.14
+45,C3-01-003,Wingtip Sport Earbuds,Wingtip,Headphones,Audio,222.99,114.15
+46,C3-01-004,Wingtip Studio Headphones,Wingtip,Headphones,Audio,281.99,143.27
+47,C3-01-005,Tailspin On-Ear Headphones,Tailspin,Headphones,Audio,370.99,187.68
+48,C3-01-006,Northwind Gaming Headset,Northwind,Headphones,Audio,415.99,220.05
+49,C3-02-001,Northwind Portable Bluetooth Speaker,Northwind,Speakers,Audio,105.99,59.36
+50,C3-02-002,Northwind Smart Speaker,Northwind,Speakers,Audio,202.99,116.27
+51,C3-02-003,Adventure Works Bookshelf Speakers,Adventure Works,Speakers,Audio,274.99,144.53
+52,C3-02-004,Proseware Party Speaker,Proseware,Speakers,Audio,397.99,208.09
+53,C3-02-005,Northwind Waterproof Speaker,Northwind,Speakers,Audio,497.99,281.19
+54,C3-02-006,Litware Desktop Speakers,Litware,Speakers,Audio,581.99,321.21
+55,C3-03-001,Proseware Compact Soundbar,Proseware,Soundbars,Audio,235.99,141.26
+56,C3-03-002,Northwind 2.1 Soundbar,Northwind,Soundbars,Audio,430.99,250.59
+57,C3-03-003,Tailspin 3.1 Soundbar,Tailspin,Soundbars,Audio,544.99,339.57
+58,C3-03-004,Wingtip 5.1 Soundbar System,Wingtip,Soundbars,Audio,667.99,416.24
+59,C3-03-005,Wingtip Atmos Soundbar,Wingtip,Soundbars,Audio,813.99,491.33
+60,C3-03-006,Fabrikam Soundbar with Subwoofer,Fabrikam,Soundbars,Audio,935.99,563.82
+61,C4-01-001,Northwind Compact Camera,Northwind,Digital Cameras,Cameras,603.99,426.23
+62,C4-01-002,Litware Mirrorless Camera Body,Litware,Digital Cameras,Cameras,1018.99,665.81
+63,C4-01-003,Contoso Mirrorless Camera Kit,Contoso,Digital Cameras,Cameras,1532.99,1016.89
+64,C4-01-004,Contoso Full-Frame Camera,Contoso,Digital Cameras,Cameras,1946.99,1265.07
+65,C4-01-005,Litware Bridge Camera,Litware,Digital Cameras,Cameras,2137.99,1480.34
+66,C4-01-006,Fabrikam Vlogging Camera,Fabrikam,Digital Cameras,Cameras,2741.99,1930.33
+67,C4-02-001,Adventure Works HD Camcorder,Adventure Works,Camcorders,Cameras,419.99,289.37
+68,C4-02-002,Contoso 4K Camcorder,Contoso,Camcorders,Cameras,486.99,316.57
+69,C4-02-003,Adventure Works Action Camera,Adventure Works,Camcorders,Cameras,693.99,467.95
+70,C4-02-004,Proseware 360 Camera,Proseware,Camcorders,Cameras,1029.99,681.25
+71,C4-02-005,Tailspin Pro Camcorder,Tailspin,Camcorders,Cameras,1170.99,797.57
+72,C4-02-006,Contoso Dash Camera,Contoso,Camcorders,Cameras,1384.99,893.36
+73,C4-03-001,Wingtip 50mm Prime Lens,Wingtip,Lenses,Cameras,468.99,281.49
+74,C4-03-002,Fabrikam 24-70mm Zoom Lens,Fabrikam,Lenses,Cameras,757.99,433.21
+75,C4-03-003,Wingtip 70-200mm Zoom Lens,Wingtip,Lenses,Cameras,769.99,469.97
+76,C4-03-004,Northwind Wide-Angle Lens,Northwind,Lenses,Cameras,1140.99,705.98
+77,C4-03-005,Wingtip Macro Lens,Wingtip,Lenses,Cameras,1536.99,921.97
+78,C4-03-006,Fabrikam Telephoto Lens,Fabrikam,Lenses,Cameras,1895.99,1100.36
+79,C5-01-001,Contoso Coffee Maker,Contoso,Kitchen Appliances,Home Appliances,99.99,61.40
+80,C5-01-002,Adventure Works Espresso Machine,Adventure Works,Kitchen Appliances,Home Appliances,230.99,136.47
+81,C5-01-003,Litware Air Fryer,Litware,Kitchen Appliances,Home Appliances,348.99,210.22
+82,C5-01-004,Wingtip Blender,Wingtip,Kitchen Appliances,Home Appliances,404.99,252.39
+83,C5-01-005,Litware Stand Mixer,Litware,Kitchen Appliances,Home Appliances,499.99,285.55
+84,C5-01-006,Tailspin Microwave Oven,Tailspin,Kitchen Appliances,Home Appliances,652.99,390.46
+85,C5-02-001,Tailspin Robot Vacuum,Tailspin,Vacuum Cleaners,Home Appliances,166.99,94.86
+86,C5-02-002,Northwind Cordless Stick Vacuum,Northwind,Vacuum Cleaners,Home Appliances,275.99,162.80
+87,C5-02-003,Wingtip Upright Vacuum,Wingtip,Vacuum Cleaners,Home Appliances,357.99,201.16
+88,C5-02-004,Tailspin Handheld Vacuum,Tailspin,Vacuum Cleaners,Home Appliances,487.99,283.77
+89,C5-02-005,Wingtip Wet-Dry Vacuum,Wingtip,Vacuum Cleaners,Home Appliances,611.99,355.61
+90,C5-02-006,Tailspin Robot Vacuum and Mop,Tailspin,Vacuum Cleaners,Home Appliances,765.99,425.10
+91,C5-03-001,Wingtip Compact Air Purifier,Wingtip,Air Purifiers,Home Appliances,135.99,80.26
+92,C5-03-002,Fabrikam Room Air Purifier,Fabrikam,Air Purifiers,Home Appliances,215.99,128.64
+93,C5-03-003,Tailspin Large Room Air Purifier,Tailspin,Air Purifiers,Home Appliances,338.99,194.14
+94,C5-03-004,Litware Purifier Fan,Litware,Air Purifiers,Home Appliances,428.99,244.35
+95,C5-03-005,Wingtip Humidifier Purifier,Wingtip,Air Purifiers,Home Appliances,503.99,291.08
+96,C5-03-006,Fabrikam Smart Air Purifier,Fabrikam,Air Purifiers,Home Appliances,614.99,347.42
+97,C6-01-001,Fabrikam USB-C Cable 1m,Fabrikam,Cables & Adapters,Accessories,13.99,5.24
+98,C6-01-002,Fabrikam USB-C Cable 2m,Fabrikam,Cables & Adapters,Accessories,23.99,9.12
+99,C6-01-003,Adventure Works USB-C to HDMI Adapter,Adventure Works,Cables & Adapters,Accessories,39.99,14.57
+100,C6-01-004,Litware HDMI Cable 2m,Litware,Cables & Adapters,Accessories,49.99,19.22
+101,C6-01-005,Adventure Works USB-C Hub 7-in-1,Adventure Works,Cables & Adapters,Accessories,61.99,23.50
+102,C6-01-006,Northwind Ethernet Adapter,Northwind,Cables & Adapters,Accessories,68.99,26.98
+103,C6-02-001,Tailspin 20W USB-C Charger,Tailspin,Chargers & Power,Accessories,36.99,15.11
+104,C6-02-002,Contoso 65W GaN Charger,Contoso,Chargers & Power,Accessories,49.99,20.55
+105,C6-02-003,Northwind Wireless Charging Pad,Northwind,Chargers & Power,Accessories,80.99,33.82
+106,C6-02-004,Adventure Works Power Bank 10000mAh,Adventure Works,Chargers & Power,Accessories,94.99,39.94
+107,C6-02-005,Proseware Power Bank 20000mAh,Proseware,Chargers & Power,Accessories,110.99,46.02
+108,C6-02-006,Wingtip Car Charger,Wingtip,Chargers & Power,Accessories,134.99,58.34
+109,C6-03-001,Wingtip Laptop Sleeve,Wingtip,Bags & Cases,Accessories,26.99,10.79
+110,C6-03-002,Northwind Laptop Backpack,Northwind,Bags & Cases,Accessories,71.99,28.79
+111,C6-03-003,Proseware Tablet Case,Proseware,Bags & Cases,Accessories,98.99,37.84
+112,C6-03-004,Northwind Phone Case,Northwind,Bags & Cases,Accessories,125.99,48.80
+113,C6-03-005,Proseware Camera Bag,Proseware,Bags & Cases,Accessories,136.99,54.00
+114,C6-03-006,Wingtip Rolling Laptop Bag,Wingtip,Bags & Cases,Accessories,182.99,76.10
+115,C6-04-001,Wingtip Wireless Mouse,Wingtip,Keyboards & Mice,Accessories,47.99,20.85
+116,C6-04-002,Tailspin Ergonomic Mouse,Tailspin,Keyboards & Mice,Accessories,57.99,26.78
+117,C6-04-003,Tailspin Wireless Keyboard,Tailspin,Keyboards & Mice,Accessories,111.99,52.64
+118,C6-04-004,Proseware Mechanical Keyboard,Proseware,Keyboards & Mice,Accessories,128.99,59.21
+119,C6-04-005,Wingtip Keyboard and Mouse Combo,Wingtip,Keyboards & Mice,Accessories,160.99,69.62
+120,C6-04-006,Northwind Trackpad,Northwind,Keyboards & Mice,Accessories,200.99,90.13

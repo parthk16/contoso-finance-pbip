@@ -1,0 +1,84 @@
+table DimProduct
+	lineageTag: 9c503da8-22b2-4d97-96b8-d6d913f0e705
+
+	column ProductKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bdd41c6-d667-428e-9dbd-e5e44f0369c1
+		summarizeBy: none
+		sourceColumn: ProductKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SKU
+		dataType: string
+		lineageTag: d5aa48a4-ccbc-470a-a1bf-045bdb328476
+		summarizeBy: none
+		sourceColumn: SKU
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 10ae864a-1c5f-4a67-8752-8d15f4e355a2
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: d5ec7e0e-6218-4537-9e73-630f01c47970
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column Subcategory
+		dataType: string
+		lineageTag: 62868833-3663-4fc1-9a97-16b246e6a47c
+		summarizeBy: none
+		sourceColumn: Subcategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: 6f7d6a3f-6a0a-45f6-abc0-678cabff799e
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column ListPrice
+		dataType: double
+		lineageTag: 76a57afa-b604-4001-97c1-2fd1ff8c3f8c
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StandardCost
+		dataType: double
+		lineageTag: 49a2a43a-4681-4eb2-bca9-3821cb3cefdf
+		summarizeBy: none
+		sourceColumn: StandardCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition DimProduct = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\POC\ContosoFinance\data\DimProduct.csv"),[Delimiter=",", Columns=8, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductKey", Int64.Type}, {"SKU", type text}, {"ProductName", type text}, {"Brand", type text}, {"Subcategory", type text}, {"Category", type text}, {"ListPrice", type number}, {"StandardCost", type number}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
