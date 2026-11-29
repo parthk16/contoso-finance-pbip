@@ -586,3 +586,36 @@ The YAML contract above is the approved design. `tools/build-cfo-report.js` is t
     - Scatter points sky → navy.
     - Waterfall labels moved outside the bars in navy; the value axis starts at the new hidden measure `Waterfall Axis Min` (1.25 × total variance) so they clear the category axis.
   - Remaining fills that are below 3:1 but always carry a text label: amber/orange progress-bar fills, card accent bars, grey borders and gridlines.
+
+## CFO UX review (2026-11-29)
+
+### Implemented
+- **Contradicting budget figures no longer reachable.**
+  - Page 1 and Page 2 are `HiddenInViewMode`, and the page tabs exclude them explicitly.
+  - Their visuals use the uncapped `Budget Variance` measures, e.g. "▼ 9.4% vs budget" against "▼ 0.9%" on Overview.
+  - Both pages stay in the file. Authors can still open them in Desktop editing.
+- **Data currency stamp.** Each CFO page shows "Actuals through 31 Oct 2026" right of the page tabs. It comes from the new `Actuals Through Label` measure (built from `Last Actual Date`, en-US date format), so it updates on refresh.
+
+### Open findings (not implemented), ranked by impact
+1. **No full-year landing view.**
+   - "Still needed: $15M" reads as alarming without context.
+   - The Nov–Dec 2026 budget ($14.28M) is close to the Nov–Dec 2025 actuals ($13.56M) grown at +4.7% (about $14.2M), so the year lands at about −$0.47M (−0.8%) on that rough estimate.
+   - Add a projected full-year vs budget KPI and a cumulative actual + forecast line.
+2. **Product detail doesn't show "which are slipping".** Add a diverging YoY % or margin-change bar by subcategory, colour the scatter by trend, and put brand YoY % on labels.
+3. **Drillthrough context isn't visible.** Add a dynamic subtitle with the active category, region and segment.
+4. **Overview trend chart answers the wrong question.**
+   - Actual and budget overlap, so the 0.9% gap is invisible.
+   - The truncated y-axis exaggerates the Nov–Dec budget ramp.
+   - Replace it with cumulative YTD actual + forecast vs budget.
+5. **Overview progress bars are all ~99% yellow** (90%/100% thresholds). Use a diverging variance bar or tighter thresholds.
+6. **Variance matrix has nothing to draw the eye.** Sort by Total, worst first, and flag cells beyond −2%. A heatmap needs a palette exception for light tints.
+7. **Budget page waterfall repeats the Overview region bar chart.** Use it for budget → actual → projected full year, or for category effects.
+8. **"Margin vs 35% target" label reads as a margin** (58.2% shown next to a 20.4% margin). Show the gap in points, or use a bullet chart.
+9. **Weak KPI choice.** Replace "Orders" on Overview with the projected landing or margin $.
+10. **Key numbers are hover-only.** The cumulative gap and brand growth don't appear on touch devices or in print.
+11. **Scatter labels.** Point labels overlap around $1.5M, and "Laptops" is clipped at the right edge.
+12. **Accessibility leftovers.**
+    - Yellow and orange progress fills look alike to people with red-green colour blindness (the % label carries the meaning).
+    - Slicer dropdown borders are likely below 3:1.
+    - Page 2's HTML card uses its own colours and hasn't been checked.
+13. **No mobile layouts.** Add portrait layouts for the three CFO pages: title, Year slicer, 2×2 KPIs and one main visual, without the matrices.

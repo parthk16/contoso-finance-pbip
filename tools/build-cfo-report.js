@@ -52,7 +52,8 @@ function vco({ title, alt, padding = 8, hideTitle = false }) {
 // One-line alt text for every visual (screen readers announce this instead of the visual type).
 const ALT = {
   'overview/page_title': 'Page title: are we on plan? Sales, margin and budget at a glance.',
-  'overview/page_nav': 'Page tabs to switch between the report pages.',
+  'overview/data_through': 'Data currency note stating the last date with actual sales.',
+  'overview/page_nav': 'Page tabs to switch between the Overview, Budget variance and Product detail pages.',
   'overview/year_slicer': 'Year filter, synced across the three CFO pages.',
   'overview/region_slicer': 'Region filter, synced across the three CFO pages.',
   'overview/kpi_sales': 'Total sales with growth versus the prior year to date.',
@@ -63,7 +64,8 @@ const ALT = {
   'overview/variance_by_region': 'Bar chart of sales minus budget to date by region, largest shortfall first.',
   'overview/category_scorecard': 'Table of sales, growth, margin and budget variance by product category; right-click a category to drill through.',
   'budget/page_title': 'Page title: where and when are we off plan, and is the gap closing?',
-  'budget/page_nav': 'Page tabs to switch between the report pages.',
+  'budget/data_through': 'Data currency note stating the last date with actual sales.',
+  'budget/page_nav': 'Page tabs to switch between the Overview, Budget variance and Product detail pages.',
   'budget/year_slicer': 'Year filter, synced across the three CFO pages.',
   'budget/region_slicer': 'Region filter, synced across the three CFO pages.',
   'budget/kpi_actual': 'Actual sales with budget to date.',
@@ -75,7 +77,8 @@ const ALT = {
   'budget/region_bridge': 'Waterfall chart showing how each region\'s variance adds up to the total budget gap.',
   'product/page_title': 'Page title: which products drive sales and margin, and which are slipping?',
   'product/back_button': 'Back button that returns to the page you drilled through from.',
-  'product/page_nav': 'Page tabs to switch between the report pages.',
+  'product/data_through': 'Data currency note stating the last date with actual sales.',
+  'product/page_nav': 'Page tabs to switch between the Overview, Budget variance and Product detail pages.',
   'product/year_slicer': 'Year filter, synced across the three CFO pages.',
   'product/region_slicer': 'Region filter, synced across the three CFO pages.',
   'product/segment_slicer': 'Customer segment filter for this page.',
@@ -107,9 +110,10 @@ function visual(page, key, pos, body) {
 // ---------- layout (1920x1080, margin 32, gutter 24, 8px snap) ----------
 const L = {
   title: { x: 48, y: 32, w: 1200, h: 48 },
-  nav: { x: 48, y: 80, w: 848, h: 32 },
-  navWithBack: { x: 160, y: 80, w: 848, h: 32 },
+  nav: { x: 48, y: 80, w: 512, h: 32 },
+  navWithBack: { x: 160, y: 80, w: 512, h: 32 },
   back: { x: 48, y: 80, w: 96, h: 32 },
+  dataThrough: { x: 1024, y: 80, w: 224, h: 32 },
   filters: { x: 1264, w: 608, y: 32, h: 80 },
   kpi: (i) => ({ x: 48 + i * 464, y: 144, w: 432, h: 144 }),
   leftTop: { x: 48, y: 320, w: 1024, h: 352 },
@@ -142,10 +146,16 @@ function titleBox(page, text) {
   });
 }
 
+const LEGACY_PAGES = ['b4ce5ba7afdd5926f90e', '04dcea2800eb3ff5d497'];
+
 function pageNav(page, pos) {
   return visual(page, 'page_nav', pos, {
     visualType: 'pageNavigator',
     objects: {
+      pages: [
+        { properties: { showHiddenPages: bool(false), showTooltipPages: bool(false), showByDefault: bool(true) } },
+        ...LEGACY_PAGES.map((id) => ({ properties: { showPage: bool(false) }, selector: { id } })),
+      ],
       text: [
         { properties: { show: bool(true) } },
         { properties: { fontFamily: str(`${BODY_FONT}, Segoe UI, sans-serif`), fontSize: num(10), fontColor: color(NAVY) }, selector: { id: 'default' } },
@@ -167,6 +177,26 @@ function pageNav(page, pos) {
       padding: [{ properties: { top: num(0), bottom: num(0), left: num(0), right: num(0) } }],
       title: [{ properties: { show: bool(false) } }],
       general: [{ properties: { altText: str('Page navigation: Overview, Budget Variance, Product Detail and the two earlier analysis pages') } }],
+    },
+  });
+}
+
+function dataThrough(page) {
+  return visual(page, 'data_through', L.dataThrough, {
+    visualType: 'cardVisual',
+    query: { queryState: { Data: role(M('Actuals Through Label')) } },
+    objects: {
+      value: [{ properties: { fontSize: num(11), fontColor: color(NAVY), bold: bool(false), fontFamily: str(`${BODY_FONT}, Segoe UI, sans-serif`), horizontalAlignment: str('left') }, selector: { id: 'default' } }],
+      label: [{ properties: { show: bool(false) }, selector: { id: 'default' } }],
+      padding: [{ properties: { paddingUniform: num(0) }, selector: { id: 'default' } }],
+      layout: [{ properties: { paddingUniform: num(0) }, selector: { id: 'default' } }],
+      outline: [{ properties: { show: bool(false) }, selector: { id: 'default' } }],
+    },
+    visualContainerObjects: {
+      background: [{ properties: { show: bool(false) } }],
+      border: [{ properties: { show: bool(false) } }],
+      padding: [{ properties: { top: num(0), bottom: num(0), left: num(0), right: num(0) } }],
+      title: [{ properties: { show: bool(false) } }],
     },
   });
 }
@@ -284,6 +314,7 @@ function overview() {
   const v = [];
   v.push(titleBox(p, 'Are we on plan? Sales, margin and budget at a glance'));
   v.push(pageNav(p, L.nav));
+  v.push(dataThrough(p));
   v.push(slicer(p, 'year_slicer', C('Date', 'Year'), 'Year', filterSlot(0, 2), { year: true, sync: 'cfo_year' }));
   v.push(slicer(p, 'region_slicer', C('DimRegion', 'RegionName'), 'Region', filterSlot(1, 2), { sync: 'cfo_region' }));
   v.push(kpiCard(p, 'kpi_sales', 0, { value: 'Total Sales', label: 'Total sales', refMeasure: 'Sales YoY % To Date', refTitle: 'vs prior year to date', accent: NAVY, alt: 'Total sales for the selected period, with growth against the same period last year' }));
@@ -349,6 +380,7 @@ function budget() {
   const v = [];
   v.push(titleBox(p, 'Where and when are we off plan, and is the gap closing?'));
   v.push(pageNav(p, L.nav));
+  v.push(dataThrough(p));
   v.push(slicer(p, 'year_slicer', C('Date', 'Year'), 'Year', filterSlot(0, 2), { year: true, sync: 'cfo_year' }));
   v.push(slicer(p, 'region_slicer', C('DimRegion', 'RegionName'), 'Region', filterSlot(1, 2), { sync: 'cfo_region' }));
   v.push(kpiCard(p, 'kpi_actual', 0, { value: 'Total Sales', label: 'Actual sales', refMeasure: 'Budget Sales To Date', refTitle: 'budget to date', accent: NAVY, alt: 'Actual sales, with budget to the last date with actuals' }));
@@ -418,6 +450,7 @@ function product() {
   v.push(titleBox(p, 'Which products drive sales and margin, and which are slipping?'));
   v.push(backButton(p));
   v.push(pageNav(p, L.navWithBack));
+  v.push(dataThrough(p));
   v.push(slicer(p, 'year_slicer', C('Date', 'Year'), 'Year', filterSlot(0, 3), { year: true, sync: 'cfo_year' }));
   v.push(slicer(p, 'region_slicer', C('DimRegion', 'RegionName'), 'Region', filterSlot(1, 3), { sync: 'cfo_region' }));
   v.push(slicer(p, 'segment_slicer', C('DimCustomer', 'Segment'), 'Customer segment', filterSlot(2, 3)));

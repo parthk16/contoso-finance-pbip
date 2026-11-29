@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "EigenXBoardroom-5f99d08589.json",
+      "name": "EigenXBoardroom-81588722a5.json",
       "reportVersionAtImport": {
         "visual": "2.15.0",
         "report": "3.4.0",
@@ -69,8 +69,8 @@
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "EigenXBoardroom-5f99d08589.json",
-          "path": "EigenXBoardroom-5f99d08589.json",
+          "name": "EigenXBoardroom-81588722a5.json",
+          "path": "EigenXBoardroom-81588722a5.json",
           "type": "CustomTheme"
         }
       ]

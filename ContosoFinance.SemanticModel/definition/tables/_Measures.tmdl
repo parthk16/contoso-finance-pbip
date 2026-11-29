@@ -474,6 +474,17 @@ table _Measures
 		displayFolder: 07 CFO Report
 		lineageTag: edb83b6b-bf9e-4ae7-a990-ee88aa8764d8
 
+	/// Page subtitle text stating the last date with actual sales, e.g. 'Actuals through 31 Oct 2026'. All to-date budget and prior-year comparisons stop at this date.
+	measure 'Actuals Through Label' =
+			VAR _lastActual = [Last Actual Date]
+			RETURN
+			    IF (
+			        NOT ISBLANK ( _lastActual ),
+			        "Actuals through " & FORMAT ( _lastActual, "d mmm yyyy", "en-US" )
+			    )
+		displayFolder: 07 CFO Report
+		lineageTag: ba01e8fe-d698-4493-b389-2fe4fdb6dbe1
+
 	column Value
 		isHidden
 		lineageTag: 5e872aa8-1ff0-4bbe-bfb3-24da4f260e20

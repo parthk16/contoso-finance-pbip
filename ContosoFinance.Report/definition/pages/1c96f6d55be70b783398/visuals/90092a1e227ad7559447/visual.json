@@ -4,10 +4,10 @@
   "position": {
     "x": 48,
     "y": 320,
-    "z": 11000,
+    "z": 12000,
     "height": 352,
     "width": 896,
-    "tabOrder": 11000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "scatterChart",

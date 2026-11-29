@@ -3,6 +3,7 @@
   "name": "b4ce5ba7afdd5926f90e",
   "displayName": "Page 1",
   "displayOption": "FitToPage",
+  "visibility": "HiddenInViewMode",
   "height": 1080,
   "width": 1920
 }
