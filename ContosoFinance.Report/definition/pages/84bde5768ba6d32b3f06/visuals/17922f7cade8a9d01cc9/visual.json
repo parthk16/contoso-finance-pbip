@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "17922f7cade8a9d01cc9",
   "position": {
-    "x": 32,
-    "y": 296,
+    "x": 48,
+    "y": 320,
     "z": 9000,
-    "height": 376,
-    "width": 1072,
+    "height": 352,
+    "width": 1024,
     "tabOrder": 9000
   },
   "visual": {
@@ -133,6 +133,35 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "properties": {
+            "borderShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D5185'"
+                    }
+                  }
+                }
+              }
+            },
+            "borderSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
           }
         }
       ],
@@ -295,7 +324,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Column chart: each month''s sales minus budget, blue when ahead and orange when behind, labelled in thousands. Months without actuals are empty. Hover a column for the variance percent and the cumulative year-to-date gap.'"
+                  "Value": "'Column chart of each month''s sales minus budget, blue when ahead and orange when behind.'"
                 }
               }
             }

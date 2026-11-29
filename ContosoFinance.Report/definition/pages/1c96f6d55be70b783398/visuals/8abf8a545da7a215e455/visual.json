@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "8abf8a545da7a215e455",
   "position": {
-    "x": 1704,
+    "x": 1680,
     "y": 32,
     "z": 6000,
     "height": 80,
-    "width": 184,
+    "width": 192,
     "tabOrder": 6000
   },
   "visual": {
@@ -109,7 +109,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Customer segment filter'"
+                  "Value": "'Customer segment filter for this page.'"
                 }
               }
             }

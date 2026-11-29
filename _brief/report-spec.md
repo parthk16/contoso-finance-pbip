@@ -571,3 +571,18 @@ The YAML contract above is the approved design. `tools/build-cfo-report.js` is t
 - Scatter: 35% margin target line instead of an average line.
 - KPI reference-label custom titles need two `referenceLabelTitle` entries (pattern taken from a Desktop-saved card).
 - Fonts: Gill Sans MT and Roboto fall back to Segoe UI where they are not installed.
+
+## Standards pass (2026-11-29): sentence case, 16px grid, alt text, contrast
+
+- **Sentence case:** visual titles were already sentence case. Page names are now "Budget variance" and "Product detail" (they appear in the page tabs). Axis, legend, tooltip and column names show friendly sentence-case labels ("Total sales", "Gross margin %", "Variance to budget", "Region").
+- **16px grid:** every x, y, width and height is a multiple of 16. CFO pages use 48px side margins, a 32px top margin and 32px gutters, and the generator refuses to write an off-grid visual. Page 1 and Page 2 visuals were snapped to the nearest 16px, with no overlaps.
+- **Alt text:** every visual on all 5 pages has a one-sentence description (35 CFO visuals, enforced by the generator; 6 on Page 1 and Page 2).
+- **Theme contrast (WCAG 2.1; text 4.5:1, meaningful graphics 3:1, against white):**
+  - Navy #1D5185 8.18:1 (all text); blue #4472C4 4.72:1.
+  - Sky #0D99FF 2.99:1, orange #ED7D31 2.77:1, grey #A5A5A5 2.46:1, amber #FFC000 1.64:1.
+  - Fixes:
+    - Budget line grey → blue, dashed.
+    - Prior-year and variance bars get a 1px navy outline.
+    - Scatter points sky → navy.
+    - Waterfall labels moved outside the bars in navy; the value axis starts at the new hidden measure `Waterfall Axis Min` (1.25 × total variance) so they clear the category axis.
+  - Remaining fills that are below 3:1 but always carry a text label: amber/orange progress-bar fills, card accent bars, grey borders and gridlines.

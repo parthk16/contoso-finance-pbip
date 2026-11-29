@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "a1f4db390f83cf89a603",
   "position": {
-    "x": 1448,
-    "y": 136,
+    "x": 1440,
+    "y": 144,
     "z": 10000,
-    "height": 136,
-    "width": 440,
+    "height": 144,
+    "width": 432,
     "tabOrder": 10000
   },
   "visual": {
@@ -449,7 +449,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Average order value, with the number of orders'"
+                  "Value": "'Average order value with the number of orders.'"
                 }
               }
             }

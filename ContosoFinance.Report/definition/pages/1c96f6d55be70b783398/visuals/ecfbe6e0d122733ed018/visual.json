@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ecfbe6e0d122733ed018",
   "position": {
-    "x": 32,
-    "y": 696,
+    "x": 48,
+    "y": 704,
     "z": 13000,
-    "height": 352,
-    "width": 1856,
+    "height": 336,
+    "width": 1824,
     "tabOrder": 13000
   },
   "visual": {
@@ -447,7 +447,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Matrix: product subcategories, expandable to individual products, with total sales, growth vs prior year to date, gross margin dollars and percent, a 12-month sales sparkline and a margin-vs-35%-target progress bar.'"
+                  "Value": "'Matrix of sales, growth, margin, a 12-month sparkline and margin versus target by subcategory and product.'"
                 }
               }
             }

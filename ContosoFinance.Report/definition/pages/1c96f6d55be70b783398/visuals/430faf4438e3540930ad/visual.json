@@ -3,10 +3,10 @@
   "name": "430faf4438e3540930ad",
   "position": {
     "x": 976,
-    "y": 136,
+    "y": 144,
     "z": 9000,
-    "height": 136,
-    "width": 440,
+    "height": 144,
+    "width": 432,
     "tabOrder": 9000
   },
   "visual": {
@@ -449,7 +449,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Change in gross margin percent, in percentage points, against the same period last year'"
+                  "Value": "'Change in gross margin percent in points versus the prior year to date.'"
                 }
               }
             }

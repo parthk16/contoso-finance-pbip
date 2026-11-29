@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d3f9989520d769f309df",
   "position": {
-    "x": 504,
-    "y": 136,
+    "x": 512,
+    "y": 144,
     "z": 6000,
-    "height": 136,
-    "width": 440,
+    "height": 144,
+    "width": 432,
     "tabOrder": 6000
   },
   "visual": {
@@ -449,7 +449,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gross margin percent, with change in percentage points against last year'"
+                  "Value": "'Gross margin percent with the change in points versus the prior year to date.'"
                 }
               }
             }

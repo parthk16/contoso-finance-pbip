@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3bffe4402ec620a8ab48",
   "position": {
-    "x": 32,
+    "x": 48,
     "y": 32,
     "z": 1000,
-    "height": 40,
-    "width": 1240,
+    "height": 48,
+    "width": 1200,
     "tabOrder": 1000
   },
   "visual": {
@@ -90,6 +90,19 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Page title: are we on plan? Sales, margin and budget at a glance.'"
                 }
               }
             }

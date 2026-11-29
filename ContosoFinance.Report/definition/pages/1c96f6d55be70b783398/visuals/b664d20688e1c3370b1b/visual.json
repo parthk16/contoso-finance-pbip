@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b664d20688e1c3370b1b",
   "position": {
-    "x": 504,
-    "y": 136,
+    "x": 512,
+    "y": 144,
     "z": 8000,
-    "height": 136,
-    "width": 440,
+    "height": 144,
+    "width": 432,
     "tabOrder": 8000
   },
   "visual": {
@@ -449,7 +449,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Gross margin dollars, with gross margin percent'"
+                  "Value": "'Gross margin dollars with the gross margin percent.'"
                 }
               }
             }

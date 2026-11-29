@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "6c735d6899da1b6ac7bb",
   "position": {
-    "x": 32,
+    "x": 48,
     "y": 80,
     "z": 2000,
     "height": 32,
@@ -273,7 +273,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Back button: returns to the page you drilled through from'"
+                  "Value": "'Back button that returns to the page you drilled through from.'"
                 }
               }
             }

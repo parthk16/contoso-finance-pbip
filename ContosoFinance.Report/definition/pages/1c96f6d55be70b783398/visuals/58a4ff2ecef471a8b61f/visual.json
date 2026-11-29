@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "58a4ff2ecef471a8b61f",
   "position": {
-    "x": 32,
-    "y": 136,
+    "x": 48,
+    "y": 144,
     "z": 7000,
-    "height": 136,
-    "width": 440,
+    "height": 144,
+    "width": 432,
     "tabOrder": 7000
   },
   "visual": {
@@ -449,7 +449,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total sales for the products in view, with growth against last year'"
+                  "Value": "'Total sales for the products in view with growth versus the prior year to date.'"
                 }
               }
             }

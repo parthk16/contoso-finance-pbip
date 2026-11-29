@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "0b60f100978d0d6ee61f",
   "position": {
-    "x": 10,
+    "x": 16,
     "y": 0,
     "z": 0,
     "height": 720,
-    "width": 797.77777777777771,
+    "width": 800,
     "tabOrder": 0
   },
   "visual": {
@@ -204,6 +204,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Waterfall chart bridging budget to actual sales through each region''s variance.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

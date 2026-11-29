@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "90092a1e227ad7559447",
   "position": {
-    "x": 32,
-    "y": 296,
+    "x": 48,
+    "y": 320,
     "z": 11000,
-    "height": 376,
-    "width": 912,
+    "height": 352,
+    "width": 896,
     "tabOrder": 11000
   },
   "visual": {
@@ -45,7 +45,8 @@
                 }
               },
               "queryRef": "_Measures.Total Sales",
-              "nativeQueryRef": "Total Sales"
+              "nativeQueryRef": "Total Sales",
+              "displayName": "Total sales"
             }
           ]
         },
@@ -63,7 +64,8 @@
                 }
               },
               "queryRef": "_Measures.Gross Margin %",
-              "nativeQueryRef": "Gross Margin %"
+              "nativeQueryRef": "Gross Margin %",
+              "displayName": "Gross margin %"
             }
           ]
         },
@@ -96,7 +98,8 @@
                 }
               },
               "queryRef": "_Measures.Gross Margin",
-              "nativeQueryRef": "Gross Margin"
+              "nativeQueryRef": "Gross Margin",
+              "displayName": "Gross margin"
             }
           ]
         }
@@ -111,7 +114,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0D99FF'"
+                      "Value": "'#1D5185'"
                     }
                   }
                 }
@@ -300,6 +303,13 @@
                   "Value": "true"
                 }
               }
+            },
+            "maxMarginFactor": {
+              "expr": {
+                "Literal": {
+                  "Value": "25D"
+                }
+              }
             }
           }
         }
@@ -346,7 +356,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Scatter chart: one point per product subcategory, total sales across, gross margin percent up. A dashed line marks the 35 percent margin target; points below it sell at thin margin.'"
+                  "Value": "'Scatter chart of subcategory sales against gross margin percent, with a dashed 35% margin target line.'"
                 }
               }
             }

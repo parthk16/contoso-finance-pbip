@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c20f4fc36b93838f066a",
   "position": {
-    "x": 32,
-    "y": 696,
+    "x": 48,
+    "y": 704,
     "z": 11000,
-    "height": 352,
-    "width": 1856,
+    "height": 336,
+    "width": 1824,
     "tabOrder": 11000
   },
   "visual": {
@@ -406,7 +406,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Table: each product category with total sales, growth vs prior year to date, gross margin percent, budget to date, variance in dollars and percent, and a progress bar of sales against budget to date. Right-click a category to drill through to Product Detail.'"
+                  "Value": "'Table of sales, growth, margin and budget variance by product category; right-click a category to drill through.'"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "33af8b58d1a38c91a466",
   "position": {
-    "x": 1128,
-    "y": 296,
+    "x": 1104,
+    "y": 320,
     "z": 10000,
-    "height": 752,
-    "width": 760,
+    "height": 720,
+    "width": 768,
     "tabOrder": 10000
   },
   "visual": {
@@ -64,7 +64,8 @@
                 }
               },
               "queryRef": "_Measures.Budget Variance % To Date",
-              "nativeQueryRef": "Budget Variance % To Date"
+              "nativeQueryRef": "Budget Variance % To Date",
+              "displayName": "Variance %"
             }
           ]
         }
@@ -393,7 +394,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Matrix: budget variance percent to date for each region (rows) by product category (columns). Values carry an up arrow when ahead and a down arrow when behind.'"
+                  "Value": "'Matrix of budget variance percent by region and product category, with up or down arrows.'"
                 }
               }
             }

@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "fa5c8ac70102cf63efd9",
   "position": {
-    "x": 1288,
+    "x": 1264,
     "y": 32,
     "z": 3000,
     "height": 80,
@@ -176,7 +176,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Year filter'"
+                  "Value": "'Year filter, synced across the three CFO pages.'"
                 }
               }
             }

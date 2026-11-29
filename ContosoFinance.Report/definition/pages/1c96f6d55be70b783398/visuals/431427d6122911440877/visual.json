@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "431427d6122911440877",
   "position": {
-    "x": 968,
-    "y": 296,
+    "x": 976,
+    "y": 320,
     "z": 12000,
-    "height": 376,
-    "width": 920,
+    "height": 352,
+    "width": 896,
     "tabOrder": 12000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimProduct.Brand",
-              "nativeQueryRef": "Brand"
+              "nativeQueryRef": "Brand",
+              "displayName": "Brand"
             }
           ]
         },
@@ -140,6 +141,35 @@
           },
           "selector": {
             "metadata": "_Measures.Sales PY To Date"
+          }
+        },
+        {
+          "properties": {
+            "borderShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D5185'"
+                    }
+                  }
+                }
+              }
+            },
+            "borderSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
           }
         }
       ],
@@ -271,7 +301,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Clustered bar chart: for each brand, total sales (navy) next to prior-year sales to date (grey), largest brand first. Hover for growth percent.'"
+                  "Value": "'Bar chart of sales versus prior year to date by brand, largest brand first.'"
                 }
               }
             }

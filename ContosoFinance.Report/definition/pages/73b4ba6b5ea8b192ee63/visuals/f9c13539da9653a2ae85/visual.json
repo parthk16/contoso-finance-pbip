@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f9c13539da9653a2ae85",
   "position": {
-    "x": 1128,
-    "y": 296,
+    "x": 1104,
+    "y": 320,
     "z": 10000,
-    "height": 376,
-    "width": 760,
+    "height": 352,
+    "width": 768,
     "tabOrder": 10000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimRegion.RegionName",
-              "nativeQueryRef": "RegionName"
+              "nativeQueryRef": "RegionName",
+              "displayName": "Region"
             }
           ]
         },
@@ -45,7 +46,8 @@
                 }
               },
               "queryRef": "_Measures.Budget Variance To Date",
-              "nativeQueryRef": "Budget Variance To Date"
+              "nativeQueryRef": "Budget Variance To Date",
+              "displayName": "Variance to budget"
             }
           ]
         },
@@ -117,6 +119,35 @@
                 }
               }
             ]
+          }
+        },
+        {
+          "properties": {
+            "borderShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "borderColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1D5185'"
+                    }
+                  }
+                }
+              }
+            },
+            "borderSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            }
           }
         }
       ],
@@ -203,7 +234,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bar chart: sales minus budget to date for each region, largest shortfall first. Blue bars are ahead of budget, orange bars behind; each bar is labelled with its signed value.'"
+                  "Value": "'Bar chart of sales minus budget to date by region, largest shortfall first.'"
                 }
               }
             }

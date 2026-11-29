@@ -464,6 +464,16 @@ table _Measures
 		lineageTag: a2391da5-60e5-4ad2-9023-1d81b475aca2
 		dataCategory: ImageUrl
 
+	/// Report helper: lower bound for the budget-variance waterfall's value axis. 25 percent below the total variance (or zero when ahead), so labels outside the bars never collide with the category axis.
+	measure 'Waterfall Axis Min' =
+			VAR _total = CALCULATE ( [Budget Variance To Date], ALLSELECTED ( DimRegion[RegionName] ) )
+			RETURN
+			    MIN ( 0, _total ) * 1.25
+		formatString: "$"#,##0
+		isHidden
+		displayFolder: 07 CFO Report
+		lineageTag: edb83b6b-bf9e-4ae7-a990-ee88aa8764d8
+
 	column Value
 		isHidden
 		lineageTag: 5e872aa8-1ff0-4bbe-bfb3-24da4f260e20

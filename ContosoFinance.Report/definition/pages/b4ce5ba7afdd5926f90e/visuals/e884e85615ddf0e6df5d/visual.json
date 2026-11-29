@@ -3,10 +3,10 @@
   "name": "e884e85615ddf0e6df5d",
   "position": {
     "x": 0,
-    "y": 461.11111111111109,
+    "y": 464,
     "z": 3,
-    "height": 382.22222222222223,
-    "width": 528.88888888888891,
+    "height": 384,
+    "width": 528,
     "tabOrder": 3
   },
   "visual": {
@@ -83,6 +83,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table of total sales by category with a 12-month sales sparkline.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "42e9115a40c15fed8e1f",
   "position": {
-    "x": 144,
+    "x": 160,
     "y": 80,
     "z": 3000,
     "height": 32,
-    "width": 840,
+    "width": 848,
     "tabOrder": 3000
   },
   "visual": {
@@ -243,7 +243,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Page navigation: Overview, Budget Variance, Product Detail and the two earlier analysis pages'"
+                  "Value": "'Page tabs to switch between the report pages.'"
                 }
               }
             }

@@ -49,9 +49,53 @@ function vco({ title, alt, padding = 8, hideTitle = false }) {
   return o;
 }
 
+// One-line alt text for every visual (screen readers announce this instead of the visual type).
+const ALT = {
+  'overview/page_title': 'Page title: are we on plan? Sales, margin and budget at a glance.',
+  'overview/page_nav': 'Page tabs to switch between the report pages.',
+  'overview/year_slicer': 'Year filter, synced across the three CFO pages.',
+  'overview/region_slicer': 'Region filter, synced across the three CFO pages.',
+  'overview/kpi_sales': 'Total sales with growth versus the prior year to date.',
+  'overview/kpi_margin': 'Gross margin percent with the change in points versus the prior year to date.',
+  'overview/kpi_variance': 'Sales minus budget to date, with the variance as a percent of budget.',
+  'overview/kpi_orders': 'Number of orders with the average order value.',
+  'overview/sales_vs_budget_trend': 'Line chart of monthly actual sales (solid) against budget (dashed) for the selected year.',
+  'overview/variance_by_region': 'Bar chart of sales minus budget to date by region, largest shortfall first.',
+  'overview/category_scorecard': 'Table of sales, growth, margin and budget variance by product category; right-click a category to drill through.',
+  'budget/page_title': 'Page title: where and when are we off plan, and is the gap closing?',
+  'budget/page_nav': 'Page tabs to switch between the report pages.',
+  'budget/year_slicer': 'Year filter, synced across the three CFO pages.',
+  'budget/region_slicer': 'Region filter, synced across the three CFO pages.',
+  'budget/kpi_actual': 'Actual sales with budget to date.',
+  'budget/kpi_variance': 'Sales minus budget to date, with the variance as a percent of budget.',
+  'budget/kpi_regions_below': 'Number of regions below budget to date, with the cumulative year-to-date gap.',
+  'budget/kpi_remaining': 'Sales still needed to reach the full-year budget, with the full-year budget.',
+  'budget/monthly_variance': 'Column chart of each month\'s sales minus budget, blue when ahead and orange when behind.',
+  'budget/variance_matrix': 'Matrix of budget variance percent by region and product category, with up or down arrows.',
+  'budget/region_bridge': 'Waterfall chart showing how each region\'s variance adds up to the total budget gap.',
+  'product/page_title': 'Page title: which products drive sales and margin, and which are slipping?',
+  'product/back_button': 'Back button that returns to the page you drilled through from.',
+  'product/page_nav': 'Page tabs to switch between the report pages.',
+  'product/year_slicer': 'Year filter, synced across the three CFO pages.',
+  'product/region_slicer': 'Region filter, synced across the three CFO pages.',
+  'product/segment_slicer': 'Customer segment filter for this page.',
+  'product/kpi_sales': 'Total sales for the products in view with growth versus the prior year to date.',
+  'product/kpi_margin': 'Gross margin dollars with the gross margin percent.',
+  'product/kpi_margin_delta': 'Change in gross margin percent in points versus the prior year to date.',
+  'product/kpi_aov': 'Average order value with the number of orders.',
+  'product/subcategory_quadrant': 'Scatter chart of subcategory sales against gross margin percent, with a dashed 35% margin target line.',
+  'product/brand_growth': 'Bar chart of sales versus prior year to date by brand, largest brand first.',
+  'product/product_matrix': 'Matrix of sales, growth, margin, a 12-month sparkline and margin versus target by subcategory and product.',
+};
+
 let z = 0;
 function visual(page, key, pos, body) {
   z += 1000;
+  const alt = ALT[`${page}/${key}`];
+  if (!alt) throw new Error(`No alt text for ${page}/${key}`);
+  body.visualContainerObjects = body.visualContainerObjects || {};
+  body.visualContainerObjects.general = [{ properties: { altText: str(alt) } }];
+  for (const k of ['x', 'y', 'w', 'h']) if (pos[k] % 16 !== 0) throw new Error(`${page}/${key} ${k}=${pos[k]} is off the 16px grid`);
   return {
     $schema: VSCHEMA,
     name: id20(`${page}/${key}`),
@@ -62,23 +106,25 @@ function visual(page, key, pos, body) {
 
 // ---------- layout (1920x1080, margin 32, gutter 24, 8px snap) ----------
 const L = {
-  title: { x: 32, y: 32, w: 1240, h: 40 },
-  nav: { x: 32, y: 80, w: 840, h: 32 },
-  navWithBack: { x: 144, y: 80, w: 840, h: 32 },
-  back: { x: 32, y: 80, w: 96, h: 32 },
-  filters: { x: 1288, w: 600, y: 32, h: 80 },
-  kpi: (i) => ({ x: 32 + i * 472, y: 136, w: 440, h: 136 }),
-  leftTop: { x: 32, y: 296, w: 1072, h: 376 },
-  rightTop: { x: 1128, y: 296, w: 760, h: 376 },
-  leftBottom: { x: 32, y: 696, w: 1072, h: 352 },
-  rightTall: { x: 1128, y: 296, w: 760, h: 752 },
-  halfLeft: { x: 32, y: 296, w: 912, h: 376 },
-  halfRight: { x: 968, y: 296, w: 920, h: 376 },
-  fullBottom: { x: 32, y: 696, w: 1856, h: 352 },
+  title: { x: 48, y: 32, w: 1200, h: 48 },
+  nav: { x: 48, y: 80, w: 848, h: 32 },
+  navWithBack: { x: 160, y: 80, w: 848, h: 32 },
+  back: { x: 48, y: 80, w: 96, h: 32 },
+  filters: { x: 1264, w: 608, y: 32, h: 80 },
+  kpi: (i) => ({ x: 48 + i * 464, y: 144, w: 432, h: 144 }),
+  leftTop: { x: 48, y: 320, w: 1024, h: 352 },
+  rightTop: { x: 1104, y: 320, w: 768, h: 352 },
+  leftBottom: { x: 48, y: 704, w: 1024, h: 336 },
+  rightTall: { x: 1104, y: 320, w: 768, h: 720 },
+  halfLeft: { x: 48, y: 320, w: 896, h: 352 },
+  halfRight: { x: 976, y: 320, w: 896, h: 352 },
+  fullBottom: { x: 48, y: 704, w: 1824, h: 336 },
 };
+// Every x, y, width and height is a multiple of 16 (checked in main()).
 function filterSlot(i, of) {
-  const w = Math.floor((L.filters.w - (of - 1) * 24) / of / 8) * 8;
-  return { x: L.filters.x + i * (w + 24), y: L.filters.y, w, h: L.filters.h };
+  const gap = of === 2 ? 32 : 16;
+  const w = (L.filters.w - (of - 1) * gap) / of;
+  return { x: L.filters.x + i * (w + gap), y: L.filters.y, w, h: L.filters.h };
 }
 
 // ---------- building blocks ----------
@@ -252,7 +298,7 @@ function overview() {
       sortDefinition: sortBy(C('Date', 'Month'), 'Ascending'),
     },
     objects: {
-      dataPoint: [seriesFill('Total Sales', NAVY), seriesFill('Budget Sales', GREY)],
+      dataPoint: [seriesFill('Total Sales', NAVY), seriesFill('Budget Sales', BLUE)],
       lineStyles: [
         { properties: { areaShow: bool(false), lineChartType: str('linear'), strokeWidth: num(3), showMarker: bool(true), markerSize: num(4) } },
         { properties: { lineStyle: str('dashed'), strokeWidth: num(2) }, selector: { metadata: '_Measures.Budget Sales' } },
@@ -268,11 +314,11 @@ function overview() {
   v.push(visual(p, 'variance_by_region', L.rightTop, {
     visualType: 'barChart',
     query: {
-      queryState: { Category: role(C('DimRegion', 'RegionName')), Y: role(M('Budget Variance To Date')), Tooltips: role(N(M('Budget Variance % To Date'), 'Variance %')) },
+      queryState: { Category: role(N(C('DimRegion', 'RegionName'), 'Region')), Y: role(N(M('Budget Variance To Date'), 'Variance to budget')), Tooltips: role(N(M('Budget Variance % To Date'), 'Variance %')) },
       sortDefinition: sortBy(M('Budget Variance To Date'), 'Ascending'),
     },
     objects: {
-      dataPoint: [fillByMeasureColor()],
+      dataPoint: [fillByMeasureColor(), { properties: { borderShow: bool(true), borderColor: color(NAVY), borderSize: num(1) } }],
       labels: [{ properties: { show: bool(true), color: color(NAVY) } }],
       categoryAxis: [{ properties: { labelColor: color(NAVY) } }],
     },
@@ -317,7 +363,7 @@ function budget() {
       sortDefinition: sortBy(C('Date', 'Month'), 'Ascending'),
     },
     objects: {
-      dataPoint: [fillByMeasureColor()],
+      dataPoint: [fillByMeasureColor(), { properties: { borderShow: bool(true), borderColor: color(NAVY), borderSize: num(1) } }],
       labels: [{ properties: { show: bool(true), color: color(NAVY), labelDisplayUnits: num(1000), labelPrecision: int(0) } }],
       legend: [{ properties: { show: bool(false) } }],
       valueAxis: [{ properties: { show: bool(true), labelColor: color(NAVY), gridlineShow: bool(true), gridlineColor: color(GREY), gridlineStyle: str('dotted') } }],
@@ -332,7 +378,7 @@ function budget() {
       queryState: {
         Rows: role(N(C('DimRegion', 'RegionName'), 'Region')),
         Columns: role(C('DimCategory', 'Category')),
-        Values: role(M('Budget Variance % To Date')),
+        Values: role(N(M('Budget Variance % To Date'), 'Variance %')),
       },
     },
     objects: tableChrome({
@@ -351,19 +397,19 @@ function budget() {
   v.push(visual(p, 'region_bridge', L.leftBottom, {
     visualType: 'waterfallChart',
     query: {
-      queryState: { Category: role(C('DimRegion', 'RegionName')), Y: role(M('Budget Variance To Date')) },
+      queryState: { Category: role(N(C('DimRegion', 'RegionName'), 'Region')), Y: role(N(M('Budget Variance To Date'), 'Variance to budget')) },
       sortDefinition: sortBy(M('Budget Variance To Date'), 'Descending'),
     },
     objects: {
       sentimentColors: [{ properties: { increaseFill: color(BLUE), decreaseFill: color(ORANGE), totalFill: color(NAVY) } }],
-      labels: [{ properties: { show: bool(true), color: color(NAVY), labelDisplayUnits: num(1000), labelPrecision: int(0) } }],
+      labels: [{ properties: { show: bool(true), color: color(NAVY), labelDisplayUnits: num(1000), labelPrecision: int(0), labelPosition: str('OutsideEnd') } }],
       categoryAxis: [{ properties: { labelColor: color(NAVY) } }],
-      valueAxis: [{ properties: { labelColor: color(NAVY), gridlineColor: color(GREY) } }],
+      valueAxis: [{ properties: { labelColor: color(NAVY), gridlineColor: color(GREY), start: { expr: M('Waterfall Axis Min') } } }],
       legend: [{ properties: { show: bool(false) } }],
     },
     visualContainerObjects: vco({ title: 'How each region adds up to the total gap', alt: 'Waterfall chart: each region\'s sales minus budget to date, stepping from zero to the total variance (navy). Blue steps are ahead of budget, orange steps behind; every step is labelled.' }),
   }));
-  return { name: PAGE_IDS.budget, displayName: 'Budget Variance', visuals: v };
+  return { name: PAGE_IDS.budget, displayName: 'Budget variance', visuals: v };
 }
 
 function product() {
@@ -385,17 +431,17 @@ function product() {
     query: {
       queryState: {
         Category: role(C('DimProduct', 'Subcategory')),
-        X: role(M('Total Sales')),
-        Y: role(M('Gross Margin %')),
-        Tooltips: role(N(M('Sales YoY % To Date'), 'vs prior year'), M('Gross Margin')),
+        X: role(N(M('Total Sales'), 'Total sales')),
+        Y: role(N(M('Gross Margin %'), 'Gross margin %')),
+        Tooltips: role(N(M('Sales YoY % To Date'), 'vs prior year'), N(M('Gross Margin'), 'Gross margin')),
       },
     },
     objects: {
-      dataPoint: [{ properties: { defaultColor: color(SKY) } }],
+      dataPoint: [{ properties: { defaultColor: color(NAVY) } }],
       categoryLabels: [{ properties: { show: bool(true), color: color(NAVY), fontSize: num(9) } }],
       y1AxisReferenceLine: [{ properties: { show: bool(true), value: num(0.35), lineColor: color(GREY), style: str('dashed'), width: num(2), displayName: str('Margin target 35%'), dataLabelShow: bool(true), dataLabelText: str('Name'), dataLabelColor: color(NAVY), dataLabelHorizontalPosition: str('right'), dataLabelVerticalPosition: str('under') }, selector: { id: '1' } }],
       valueAxis: [{ properties: { labelColor: color(NAVY), gridlineColor: color(GREY), showAxisTitle: bool(true) } }],
-      categoryAxis: [{ properties: { labelColor: color(NAVY), showAxisTitle: bool(true) } }],
+      categoryAxis: [{ properties: { labelColor: color(NAVY), showAxisTitle: bool(true), maxMarginFactor: num(25) } }],
     },
     visualContainerObjects: vco({ title: 'Subcategories: sales (x) vs gross margin % (y)', alt: 'Scatter chart: one point per product subcategory, total sales across, gross margin percent up. A dashed line marks the 35 percent margin target; points below it sell at thin margin.' }),
   }));
@@ -403,11 +449,11 @@ function product() {
   v.push(visual(p, 'brand_growth', L.halfRight, {
     visualType: 'clusteredBarChart',
     query: {
-      queryState: { Category: role(C('DimProduct', 'Brand')), Y: role(N(M('Total Sales'), 'Sales'), N(M('Sales PY To Date'), 'Prior year to date')), Tooltips: role(N(M('Sales YoY % To Date'), 'vs prior year')) },
+      queryState: { Category: role(N(C('DimProduct', 'Brand'), 'Brand')), Y: role(N(M('Total Sales'), 'Sales'), N(M('Sales PY To Date'), 'Prior year to date')), Tooltips: role(N(M('Sales YoY % To Date'), 'vs prior year')) },
       sortDefinition: sortBy(M('Total Sales'), 'Descending'),
     },
     objects: {
-      dataPoint: [seriesFill('Total Sales', NAVY), seriesFill('Sales PY To Date', GREY)],
+      dataPoint: [seriesFill('Total Sales', NAVY), seriesFill('Sales PY To Date', GREY), { properties: { borderShow: bool(true), borderColor: color(NAVY), borderSize: num(1) } }],
       labels: [{ properties: { show: bool(true), color: color(NAVY) } }, { properties: { showSeries: bool(false) }, selector: { metadata: '_Measures.Sales PY To Date' } }],
       legend: [{ properties: { show: bool(true), position: str('TopRight'), labelColor: color(NAVY) } }],
       categoryAxis: [{ properties: { labelColor: color(NAVY) } }],
@@ -432,7 +478,7 @@ function product() {
     visualContainerObjects: Object.assign(vco({ title: 'Subcategory and product detail (expand + to see products)', alt: 'Matrix: product subcategories, expandable to individual products, with total sales, growth vs prior year to date, gross margin dollars and percent, a 12-month sales sparkline and a margin-vs-35%-target progress bar.' }),
       { stylePreset: [{ properties: { name: str('None') } }] }),
   }));
-  return { name: PAGE_IDS.product, displayName: 'Product Detail', visuals: v, drillthrough: C('DimCategory', 'Category') };
+  return { name: PAGE_IDS.product, displayName: 'Product detail', visuals: v, drillthrough: C('DimCategory', 'Category') };
 }
 
 // ---------- write ----------

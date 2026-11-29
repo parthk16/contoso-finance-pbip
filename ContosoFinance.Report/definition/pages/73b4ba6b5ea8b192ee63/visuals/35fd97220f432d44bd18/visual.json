@@ -3,10 +3,10 @@
   "name": "35fd97220f432d44bd18",
   "position": {
     "x": 976,
-    "y": 136,
+    "y": 144,
     "z": 7000,
-    "height": 136,
-    "width": 440,
+    "height": 144,
+    "width": 432,
     "tabOrder": 7000
   },
   "visual": {
@@ -449,7 +449,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Sales minus budget to the last date with actuals, with the variance as a percent of budget'"
+                  "Value": "'Sales minus budget to date, with the variance as a percent of budget.'"
                 }
               }
             }

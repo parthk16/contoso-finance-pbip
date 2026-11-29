@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "de70ae37c41616be92c2",
   "position": {
-    "x": 32,
-    "y": 296,
+    "x": 48,
+    "y": 320,
     "z": 9000,
-    "height": 376,
-    "width": 1072,
+    "height": 352,
+    "width": 1024,
     "tabOrder": 9000
   },
   "visual": {
@@ -112,7 +112,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#A5A5A5'"
+                      "Value": "'#4472C4'"
                     }
                   }
                 }
@@ -338,7 +338,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Line chart: monthly total sales (solid navy) against budget (dashed grey) for the selected year. Months without actuals show budget only.'"
+                  "Value": "'Line chart of monthly actual sales (solid) against budget (dashed) for the selected year.'"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "659b69d471069200c05f",
   "position": {
-    "x": 833.33333333333326,
-    "y": 68.888888888888886,
+    "x": 832,
+    "y": 64,
     "z": 4,
-    "height": 382.22222222222223,
-    "width": 527.77777777777771,
+    "height": 384,
+    "width": 528,
     "tabOrder": 4
   },
   "visual": {
@@ -83,6 +83,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Table of gross margin percent by category with a progress bar against the 35% margin target.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

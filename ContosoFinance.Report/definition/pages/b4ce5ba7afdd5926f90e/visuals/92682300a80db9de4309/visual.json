@@ -3,10 +3,10 @@
   "name": "92682300a80db9de4309",
   "position": {
     "x": 0,
-    "y": 69,
+    "y": 64,
     "z": 1,
-    "height": 382,
-    "width": 319,
+    "height": 384,
+    "width": 320,
     "tabOrder": 1
   },
   "visual": {
@@ -71,7 +71,22 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Matrix of customers above average sales by region and month.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   },
   "filterConfig": {
     "filters": [

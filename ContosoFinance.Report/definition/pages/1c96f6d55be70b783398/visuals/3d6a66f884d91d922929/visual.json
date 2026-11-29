@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "3d6a66f884d91d922929",
   "position": {
-    "x": 1496,
+    "x": 1472,
     "y": 32,
     "z": 5000,
     "height": 80,
-    "width": 184,
+    "width": 192,
     "tabOrder": 5000
   },
   "visual": {
@@ -109,7 +109,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Region filter'"
+                  "Value": "'Region filter, synced across the three CFO pages.'"
                 }
               }
             }

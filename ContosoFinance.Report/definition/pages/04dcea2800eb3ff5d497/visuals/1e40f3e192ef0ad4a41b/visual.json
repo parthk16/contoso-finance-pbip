@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "1e40f3e192ef0ad4a41b",
   "position": {
-    "x": 831.25,
-    "y": 90,
+    "x": 832,
+    "y": 96,
     "z": 1,
-    "height": 578.75,
-    "width": 840,
+    "height": 576,
+    "width": 848,
     "tabOrder": 1
   },
   "visual": {
@@ -48,6 +48,21 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'KPI card with total sales, variance to budget, gross margin and orders.'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
   }
 }

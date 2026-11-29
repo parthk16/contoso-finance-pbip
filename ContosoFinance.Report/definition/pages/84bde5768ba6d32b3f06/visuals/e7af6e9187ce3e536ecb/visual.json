@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "e7af6e9187ce3e536ecb",
   "position": {
-    "x": 32,
-    "y": 136,
+    "x": 48,
+    "y": 144,
     "z": 5000,
-    "height": 136,
-    "width": 440,
+    "height": 144,
+    "width": 432,
     "tabOrder": 5000
   },
   "visual": {
@@ -449,7 +449,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Actual sales, with budget to the last date with actuals'"
+                  "Value": "'Actual sales with budget to date.'"
                 }
               }
             }
