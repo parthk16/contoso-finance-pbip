@@ -109,7 +109,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Region filter, synced across the three CFO pages.'"
+                  "Value": "'Region filter, synced across the CFO pages.'"
                 }
               }
             }

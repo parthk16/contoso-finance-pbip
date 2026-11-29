@@ -121,6 +121,9 @@ cultureInfo fr-FR
 				measure 'Customers Above Average'
 					caption: Clients au-dessus de la moyenne
 					displayFolder: 05 Ratios
+				measure 'Discount %'
+					caption: Remise %
+					displayFolder: 01 Ventes
 			table 'Time Intelligence'
 				caption: Intelligence temporelle
 				column Period

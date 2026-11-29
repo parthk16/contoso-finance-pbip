@@ -298,7 +298,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Page tabs to switch between the Overview, Budget variance and Product detail pages.'"
+                  "Value": "'Page tabs to switch between the Overview, Budget variance, Product detail and Margin pages.'"
                 }
               }
             }

@@ -176,7 +176,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Year filter, synced across the three CFO pages.'"
+                  "Value": "'Year filter, synced across the CFO pages.'"
                 }
               }
             }

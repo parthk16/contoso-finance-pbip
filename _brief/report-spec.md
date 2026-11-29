@@ -619,3 +619,22 @@ The YAML contract above is the approved design. `tools/build-cfo-report.js` is t
     - Slicer dropdown borders are likely below 3:1.
     - Page 2's HTML card uses its own colours and hasn't been checked.
 13. **No mobile layouts.** Add portrait layouts for the three CFO pages: title, Year slicer, 2×2 KPIs and one main visual, without the matrices.
+
+## Margin page review (2026-11-29)
+
+Senior review of the `Discount %` measure and the new **Margin** page (fourth visible page: header, small multiples of Gross Margin % and Discount % by quarter per category, category × quarter matrix).
+
+### Fixed
+- **H1. Line chart colours.** Six category lines used theme colours, four of them below 3:1 on white (#FFC000 1.64, #A5A5A5 2.46, #ED7D31 2.77, #0D99FF 2.99), and colour was the only way to tell the lines apart. Both charts are now small multiples (one panel per category, 3 × 2) with a single navy (#1D5185) line. No legend, no colour coding.
+- **M1. Translations.** Added es-ES (`Descuento %`, folder `01 Ventas`) and fr-FR (`Remise %`, folder `01 Ventes`) for `Discount %`.
+- **M2. Navigator alt text** now lists all four pages, on every CFO page.
+- **L1. Slicer alt text** reads "synced across the CFO pages" instead of "three CFO pages", on every CFO page.
+
+### Open findings
+- **M3. Page navigator may truncate.** It's still 512 px wide, now for four tabs (~128 px each). "Budget variance" may truncate at 10 pt. Measure with `powerbi-report-author text`. If needed, widen it to ~640 px on all four pages and move the "Actuals through" card left.
+- **M4. No rendered check yet.** Power BI Desktop isn't installed on the build machine. Screenshot Margin, plus the three pages whose navigator alt text changed. Confirm the small-multiples panels and the matrix read well.
+- **L2. No DAX test for Discount %.** Add Test 5 to `DAXQueries/Tests.dax`: compare with `SUMX(Quantity*UnitPrice*DiscountPct) / SUMX(Quantity*UnitPrice)` for 2026, within 0.0001.
+- **L3. Docs drift.** This spec's identity and page-plan sections still describe three pages. `ContosoFinance_Data_Dictionary.xlsx` has no `Discount %` row.
+- **L4. Rounding mix in Discount %.** The measure combines `[Total Sales]` (cent-rounded lines) with unrounded list sales. The error is negligible, but computing the discount directly (`SUMX(Quantity*UnitPrice*DiscountPct)`) states the intent exactly.
+- **L5. Partial Q4 2026.** Actuals end 31 Oct 2026, so Q4 2026 is October only. Add a subtitle, or show months for the current year.
+- **P1 (pre-existing). The YoY % calculation item on ratio measures** returns a relative change (5% → 6% shows +20%), not percentage points. This affects Gross Margin % and Discount %. Decide whether ratio measures should get a points delta, or document the limitation.
