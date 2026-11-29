@@ -25,4 +25,6 @@ ref table _Measures
 ref table 'Time Intelligence'
 
 ref cultureInfo en-US
+ref cultureInfo es-ES
+ref cultureInfo fr-FR
 

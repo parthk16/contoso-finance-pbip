@@ -1,0 +1,128 @@
+cultureInfo es-ES
+	translations
+		model Model
+			table DimCustomer
+				caption: Clientes
+				column CustomerCode
+					caption: Código de cliente
+				column CustomerName
+					caption: Nombre del cliente
+				column Segment
+					caption: Segmento
+				column Country
+					caption: País
+				column City
+					caption: Ciudad
+			table DimProduct
+				caption: Productos
+				column SKU
+					caption: SKU
+				column ProductName
+					caption: Nombre del producto
+				column Brand
+					caption: Marca
+				column Subcategory
+					caption: Subcategoría
+				column ListPrice
+					caption: Precio de lista
+				column StandardCost
+					caption: Coste estándar
+				hierarchy Product
+					caption: Producto
+					level Subcategory
+						caption: Subcategoría
+					level Product
+						caption: Producto
+			table DimRegion
+				caption: Regiones
+				column RegionCode
+					caption: Código de región
+				column RegionName
+					caption: Nombre de la región
+				column Area
+					caption: Área
+			table FactBudget
+				caption: Presupuesto
+				column BudgetSales
+					caption: Ventas presupuestadas
+			table FactSales
+				caption: Ventas
+				column SalesAmount
+					caption: Importe de ventas
+				column CostAmount
+					caption: Importe de coste
+			table Date
+				caption: Fecha
+				column Date
+					caption: Fecha
+				column Year
+					caption: Año
+				column Quarter
+					caption: Trimestre
+				column Month
+					caption: Mes
+				column 'Month Name'
+					caption: Nombre del mes
+				column 'Year Month'
+					caption: Año-mes
+				hierarchy Calendar
+					caption: Calendario
+					level Year
+						caption: Año
+					level Quarter
+						caption: Trimestre
+					level Month
+						caption: Mes
+			table DimCategory
+				caption: Categorías
+				column Category
+					caption: Categoría
+			table _Measures
+				caption: _Medidas
+				measure 'Total Sales'
+					caption: Ventas totales
+					displayFolder: 01 Ventas
+				measure 'Total Cost'
+					caption: Coste total
+					displayFolder: 01 Ventas
+				measure 'Gross Margin'
+					caption: Margen bruto
+					displayFolder: 01 Ventas
+				measure 'Gross Margin %'
+					caption: Margen bruto %
+					displayFolder: 01 Ventas
+				measure Orders
+					caption: Pedidos
+					displayFolder: 01 Ventas
+				measure 'Avg Order Value'
+					caption: Valor medio del pedido
+					displayFolder: 01 Ventas
+				measure 'Budget Sales'
+					caption: Ventas presupuestadas
+					displayFolder: 02 Presupuesto
+				measure 'Budget Variance'
+					caption: Desviación sobre presupuesto
+					displayFolder: 03 Desviación
+				measure 'Budget Variance %'
+					caption: Desviación sobre presupuesto %
+					displayFolder: 03 Desviación
+				measure 'Sales PY'
+					caption: Ventas PY
+					displayFolder: 04 Inteligencia de tiempo
+				measure 'Sales YoY %'
+					caption: Ventas YoY %
+					displayFolder: 04 Inteligencia de tiempo
+				measure 'Sales YTD'
+					caption: Ventas YTD
+					displayFolder: 04 Inteligencia de tiempo
+				measure 'Region Share'
+					caption: Cuota de la región
+					displayFolder: 05 Ratios
+				measure 'Customers Above Average'
+					caption: Clientes por encima de la media
+					displayFolder: 05 Ratios
+			table 'Time Intelligence'
+				caption: Inteligencia de tiempo
+				column Period
+					caption: Periodo
+

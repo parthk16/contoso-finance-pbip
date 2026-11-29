@@ -1,0 +1,128 @@
+cultureInfo fr-FR
+	translations
+		model Model
+			table DimCustomer
+				caption: Clients
+				column CustomerCode
+					caption: Code client
+				column CustomerName
+					caption: Nom du client
+				column Segment
+					caption: Segment
+				column Country
+					caption: Pays
+				column City
+					caption: Ville
+			table DimProduct
+				caption: Produits
+				column SKU
+					caption: SKU
+				column ProductName
+					caption: Nom du produit
+				column Brand
+					caption: Marque
+				column Subcategory
+					caption: Sous-catégorie
+				column ListPrice
+					caption: Prix catalogue
+				column StandardCost
+					caption: Coût standard
+				hierarchy Product
+					caption: Produit
+					level Subcategory
+						caption: Sous-catégorie
+					level Product
+						caption: Produit
+			table DimRegion
+				caption: Régions
+				column RegionCode
+					caption: Code région
+				column RegionName
+					caption: Nom de la région
+				column Area
+					caption: Zone
+			table FactBudget
+				caption: Budget
+				column BudgetSales
+					caption: Ventes budgétées
+			table FactSales
+				caption: Ventes
+				column SalesAmount
+					caption: Montant des ventes
+				column CostAmount
+					caption: Montant du coût
+			table Date
+				caption: Date
+				column Date
+					caption: Date
+				column Year
+					caption: Année
+				column Quarter
+					caption: Trimestre
+				column Month
+					caption: Mois
+				column 'Month Name'
+					caption: Nom du mois
+				column 'Year Month'
+					caption: Année-mois
+				hierarchy Calendar
+					caption: Calendrier
+					level Year
+						caption: Année
+					level Quarter
+						caption: Trimestre
+					level Month
+						caption: Mois
+			table DimCategory
+				caption: Catégories
+				column Category
+					caption: Catégorie
+			table _Measures
+				caption: _Mesures
+				measure 'Total Sales'
+					caption: Ventes totales
+					displayFolder: 01 Ventes
+				measure 'Total Cost'
+					caption: Coût total
+					displayFolder: 01 Ventes
+				measure 'Gross Margin'
+					caption: Marge brute
+					displayFolder: 01 Ventes
+				measure 'Gross Margin %'
+					caption: Marge brute %
+					displayFolder: 01 Ventes
+				measure Orders
+					caption: Commandes
+					displayFolder: 01 Ventes
+				measure 'Avg Order Value'
+					caption: Valeur moyenne des commandes
+					displayFolder: 01 Ventes
+				measure 'Budget Sales'
+					caption: Ventes budgétées
+					displayFolder: 02 Budget
+				measure 'Budget Variance'
+					caption: Écart budgétaire
+					displayFolder: 03 Écart
+				measure 'Budget Variance %'
+					caption: Écart budgétaire %
+					displayFolder: 03 Écart
+				measure 'Sales PY'
+					caption: Ventes PY
+					displayFolder: 04 Intelligence temporelle
+				measure 'Sales YoY %'
+					caption: Ventes YoY %
+					displayFolder: 04 Intelligence temporelle
+				measure 'Sales YTD'
+					caption: Ventes YTD
+					displayFolder: 04 Intelligence temporelle
+				measure 'Region Share'
+					caption: Part de la région
+					displayFolder: 05 Ratios
+				measure 'Customers Above Average'
+					caption: Clients au-dessus de la moyenne
+					displayFolder: 05 Ratios
+			table 'Time Intelligence'
+				caption: Intelligence temporelle
+				column Period
+					caption: Période
+
