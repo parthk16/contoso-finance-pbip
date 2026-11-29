@@ -18,11 +18,13 @@ function SafeRatio =
 		        DIVIDE ( numerator, denominator )
 	lineageTag: 97b10d56-e196-4749-a016-2e728b43b27e
 
-/// An SVG progress bar of a value against a target, as a data URI. Green at or above target, amber from 90 percent, red below.
+/// An SVG progress bar of a value against a target, as a data URI. Blue (#4472C4) at or above target, yellow (#FFC000) from 90 percent, orange (#ED7D31) below.
 function SvgProgressBar =
 		/// Returns an SVG progress bar of actual against target, as a data URI string.
-		/// Green at or above 100%25 of target, amber from 90%25, red below. The fill is
-		/// capped at 100%25 so an overshoot draws a full bar rather than overflowing.
+		/// Blue (#4472C4) at or above 100%25 of target, yellow (#FFC000) from 90%25, orange
+		/// (#ED7D31) below, from the approved report palette. Colours are written as rgb()
+		/// because a raw hash would end the data URI. The fill is capped at 100%25 so an
+		/// overshoot draws a full bar rather than overflowing.
 		/// Returns BLANK when target is zero or blank, so a missing target is not
 		/// reported as a miss.
 		/// actual: the actual figure, for example Total Sales. Named actual rather than
@@ -35,9 +37,9 @@ function SvgProgressBar =
 		    VAR FillColour =
 		        SWITCH (
 		            TRUE (),
-		            Pct >= 1,   "rgb(16,124,65)",
+		            Pct >= 1,   "rgb(68,114,196)",
 		            Pct >= 0.9, "rgb(255,192,0)",
-		            "rgb(192,32,32)"
+		            "rgb(237,125,49)"
 		        )
 		    VAR Label = FORMAT ( Pct * 100, "0.0", "en-US" ) & "%25"
 		    VAR Svg =

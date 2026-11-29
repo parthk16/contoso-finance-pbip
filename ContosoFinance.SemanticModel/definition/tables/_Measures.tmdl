@@ -145,7 +145,7 @@ table _Measures
 		displayFolder: 05 Ratios
 		lineageTag: 342dc5f5-d627-4a64-bf8d-64444e8174fa
 
-	/// A progress bar showing sales against target: green at or above target, amber from 90 percent, red below.
+	/// A progress bar showing sales against the full budget for the selected period: blue at or above target, yellow from 90 percent, orange below. For a year in progress use Budget Progress To Date SVG.
 	measure 'Budget Progress SVG' = SvgProgressBar ( [Total Sales], [Budget Sales] )
 		displayFolder: 03 Variance
 		lineageTag: 0eb41bf4-0628-446b-aa00-0f76fc15d928
@@ -236,7 +236,7 @@ table _Measures
 		lineageTag: 1c64ec34-3540-42fa-8f04-12c15d3777e8
 		dataCategory: ImageUrl
 
-	/// A progress bar showing gross margin against a 35 percent target: green at or above it, amber from 90 percent of it, red below.
+	/// A progress bar showing gross margin against a 35 percent target: blue at or above it, yellow from 90 percent of it, orange below.
 	measure 'Margin Progress SVG' =
 			// Gross margin against a 35%25 target. The bar shows progress toward the
 			// target, so the label reads percent of target, not the margin itself:
@@ -349,6 +349,120 @@ table _Measures
 			    IF ( ISBLANK ( SalesVal ), BLANK (), CardMarkup )
 		displayFolder: 06 Cards
 		lineageTag: 8986a045-9b41-4532-b8d9-bc8361f601f2
+
+	/// The latest order date with sales in the model, ignoring report filters. Used to stop budget and prior-year comparisons at the point actuals reach.
+	measure 'Last Actual Date' = CALCULATE ( MAX ( FactSales[OrderDate] ), REMOVEFILTERS () )
+		formatString: d mmm yyyy
+		displayFolder: 07 CFO Report
+		lineageTag: 34ca0be7-cb8f-4eae-87fa-eef83ff61d5f
+
+	/// Budget for the selected period, counting only months up to the last date with actual sales. Use this instead of Budget Sales when comparing with actuals for a year still in progress.
+	measure 'Budget Sales To Date' =
+			VAR _lastActual = [Last Actual Date]
+			RETURN
+			    CALCULATE ( [Budget Sales], KEEPFILTERS ( 'Date'[Date] <= _lastActual ) )
+		formatString: "$"#,##0
+		displayFolder: 07 CFO Report
+		lineageTag: 032d5d3e-3b04-46ac-b409-0cdb7bbc8314
+
+	/// Sales minus budget to date. Positive means ahead of plan. Blank for months with no actuals yet, so future budget is never counted as a shortfall.
+	measure 'Budget Variance To Date' =
+			VAR _budget = [Budget Sales To Date]
+			RETURN
+			    IF ( NOT ISBLANK ( _budget ), [Total Sales] - _budget )
+		formatString: +"$"#,##0;-"$"#,##0;"$"0
+		displayFolder: 07 CFO Report
+		lineageTag: b1249a9f-cd90-41d1-98b5-3f575de0a9b8
+
+	/// Budget variance to date as a share of budget to date. Positive means ahead of plan.
+	measure 'Budget Variance % To Date' = VariancePct ( [Total Sales], [Budget Sales To Date] )
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: 07 CFO Report
+		lineageTag: 737bb686-ea40-4148-a500-ffb0141f7ffe
+
+	/// Cumulative budget variance to date from the start of the year to the period in view. Shows whether the gap is closing or widening. Blank after the last date with actuals.
+	measure 'Budget Variance YTD' =
+			VAR _lastActual = [Last Actual Date]
+			VAR _periodStart = MIN ( 'Date'[Date] )
+			RETURN
+			    IF (
+			        _periodStart <= _lastActual,
+			        CALCULATE ( [Budget Variance To Date], DATESYTD ( 'Date'[Date] ) )
+			    )
+		formatString: +"$"#,##0;-"$"#,##0;"$"0
+		displayFolder: 07 CFO Report
+		lineageTag: 155c99a9-5f57-4e4c-a546-63cfbb0accef
+
+	/// How many of the regions in view have sales below budget to date.
+	measure 'Regions Below Budget' =
+			COUNTROWS (
+			    FILTER ( VALUES ( DimRegion[RegionName] ), [Budget Variance To Date] < 0 )
+			) + 0
+		formatString: #,##0
+		displayFolder: 07 CFO Report
+		lineageTag: 51135840-1409-46fe-9f6e-8333982015bb
+
+	/// Sales still needed to reach the full-year budget for the selected year or years: full-year budget minus actual sales so far. Zero once the budget is met.
+	measure 'Budget Remaining FY' =
+			VAR _fullYearBudget =
+			    CALCULATE ( [Budget Sales], REMOVEFILTERS ( 'Date' ), VALUES ( 'Date'[Year] ) )
+			VAR _fullYearSales =
+			    CALCULATE ( [Total Sales], REMOVEFILTERS ( 'Date' ), VALUES ( 'Date'[Year] ) )
+			RETURN
+			    IF ( NOT ISBLANK ( _fullYearBudget ), MAX ( 0, _fullYearBudget - _fullYearSales ) )
+		formatString: "$"#,##0
+		displayFolder: 07 CFO Report
+		lineageTag: 9c473d8a-2bc1-4f65-ba06-10f4fe8037b7
+
+	/// Sales for the same period one year earlier, stopped at the same point in the year that current actuals reach. Use for like-for-like growth while a year is in progress.
+	measure 'Sales PY To Date' =
+			VAR _cutoff = EDATE ( [Last Actual Date], -12 )
+			RETURN
+			    CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Date] <= _cutoff )
+		formatString: "$"#,##0
+		displayFolder: 07 CFO Report
+		lineageTag: 7897437e-9253-419b-8b7f-2f5e6e611566
+
+	/// Like-for-like sales growth against the same period last year, using prior-year sales only up to the same point in the year.
+	measure 'Sales YoY % To Date' =
+			VAR _priorYear = [Sales PY To Date]
+			RETURN
+			    DIVIDE ( [Total Sales] - _priorYear, _priorYear )
+		formatString: ▲ 0.0%;▼ 0.0%;0.0%
+		displayFolder: 07 CFO Report
+		lineageTag: 585299f6-0c16-481f-bb5c-be8bb7eef311
+
+	/// Gross margin % for the same period one year earlier, stopped at the same point in the year that current actuals reach.
+	measure 'Gross Margin % PY To Date' =
+			VAR _cutoff = EDATE ( [Last Actual Date], -12 )
+			RETURN
+			    CALCULATE ( [Gross Margin %], SAMEPERIODLASTYEAR ( 'Date'[Date] ), 'Date'[Date] <= _cutoff )
+		formatString: 0.0%
+		displayFolder: 07 CFO Report
+		lineageTag: 2ba19669-679b-4cab-a176-d423053515cc
+
+	/// Change in gross margin %, in percentage points, against the same period last year to date. Positive means margin improved.
+	measure 'Gross Margin % Δ pts' =
+			VAR _priorYear = [Gross Margin % PY To Date]
+			RETURN
+			    IF ( NOT ISBLANK ( _priorYear ), ( [Gross Margin %] - _priorYear ) * 100 )
+		formatString: ▲ 0.0" pts";▼ 0.0" pts";0.0" pts"
+		displayFolder: 07 CFO Report
+		lineageTag: 5cb26c7d-9f5f-4310-aa2c-4b15895ad871
+
+	/// Hex color for budget variance conditional formatting: blue (#4472C4) when at or ahead of budget to date, orange (#ED7D31) when behind. Blank when there is no budget to compare.
+	measure 'Variance Color' =
+			VAR _variance = [Budget Variance To Date]
+			RETURN
+			    SWITCH ( TRUE (), ISBLANK ( _variance ), BLANK (), _variance >= 0, "#4472C4", "#ED7D31" )
+		displayFolder: 07 CFO Report
+		lineageTag: e783d7ae-087b-4ec2-85af-e95f37cfea2b
+
+	/// A progress bar of sales against budget to date (budget only up to the last date with actuals): blue at or above target, yellow from 90 percent, orange below. Use in place of Budget Progress SVG for a year still in progress.
+	measure 'Budget Progress To Date SVG' = SvgProgressBar ( [Total Sales], [Budget Sales To Date] )
+		displayFolder: 07 CFO Report
+		lineageTag: a2391da5-60e5-4ad2-9023-1d81b475aca2
+		dataCategory: ImageUrl
 
 	column Value
 		isHidden

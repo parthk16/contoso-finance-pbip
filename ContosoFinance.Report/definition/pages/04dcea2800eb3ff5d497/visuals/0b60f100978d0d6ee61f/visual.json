@@ -176,14 +176,14 @@
             "viewportHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "688D"
+                  "Value": "702D"
                 }
               }
             },
             "viewportWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "764D"
+                  "Value": "780D"
                 }
               }
             }
