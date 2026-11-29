@@ -54,6 +54,7 @@ table FactSales
 
 	column Quantity
 		dataType: int64
+		isHidden
 		formatString: #,##0
 		lineageTag: 5e087c5e-80d3-43b1-a79f-815bb6d797b2
 		summarizeBy: sum
@@ -63,6 +64,7 @@ table FactSales
 
 	column UnitPrice
 		dataType: double
+		isHidden
 		formatString: "$"#,##0.00
 		lineageTag: d9e19b7b-cdfc-4372-89a0-563875831ac1
 		summarizeBy: none
@@ -74,6 +76,7 @@ table FactSales
 
 	column DiscountPct
 		dataType: double
+		isHidden
 		formatString: 0.0%
 		lineageTag: 47f3a5c7-2de1-4b34-8e6f-6d3d420b722c
 		summarizeBy: none

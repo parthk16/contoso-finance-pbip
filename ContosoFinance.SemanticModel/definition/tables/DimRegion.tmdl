@@ -4,6 +4,7 @@ table DimRegion
 	column RegionKey
 		dataType: int64
 		isHidden
+		isKey
 		formatString: 0
 		lineageTag: 9aee2001-feb5-45c2-b35c-a0f628b6a370
 		summarizeBy: none

@@ -4,6 +4,7 @@ table Date
 
 	column Date
 		isUnique
+		isKey
 		formatString: Short Date
 		lineageTag: b42ef4e2-6f16-47df-95b2-f916ca9f795d
 		summarizeBy: none
@@ -50,6 +51,22 @@ table Date
 		summarizeBy: none
 		isNameInferred
 		sourceColumn: [Year Month]
+
+	/// Year to Quarter to Month drill path for the Date table.
+	hierarchy Calendar
+		lineageTag: c6aaef52-991d-461d-bff1-411793e87f9b
+
+		level Year
+			lineageTag: 6b242735-16d3-4471-8916-e8ee6899b4ab
+			column: Year
+
+		level Quarter
+			lineageTag: bad375b9-a461-470d-bd77-cd3cd9b2843c
+			column: Quarter
+
+		level Month
+			lineageTag: b90ce363-c375-4c47-a3cb-a3f2fba5e985
+			column: Month
 
 	partition Date = calculated
 		mode: import

@@ -4,6 +4,7 @@ table DimProduct
 	column ProductKey
 		dataType: int64
 		isHidden
+		isKey
 		formatString: 0
 		lineageTag: 0bdd41c6-d667-428e-9dbd-e5e44f0369c1
 		summarizeBy: none
@@ -73,6 +74,18 @@ table DimProduct
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Subcategory to Product drill path. Starts at Subcategory by design: DimProduct[Category] is hidden so that category slicing goes through DimCategory[Category], which filters both FactSales and FactBudget.
+	hierarchy Product
+		lineageTag: a06e3e1e-40fa-4ade-bc21-9fb2c5f0c0aa
+
+		level Subcategory
+			lineageTag: ac566f11-00ba-49a1-9871-d53511e774aa
+			column: Subcategory
+
+		level Product
+			lineageTag: 61ddce83-fc17-4205-9aba-85f55e6516cd
+			column: ProductName
 
 	partition DimProduct = m
 		mode: import

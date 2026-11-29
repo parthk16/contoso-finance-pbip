@@ -4,6 +4,7 @@ table DimCustomer
 	column CustomerKey
 		dataType: int64
 		isHidden
+		isKey
 		formatString: 0
 		lineageTag: b3fddf27-9352-4b90-b71f-7b01c940df60
 		summarizeBy: none

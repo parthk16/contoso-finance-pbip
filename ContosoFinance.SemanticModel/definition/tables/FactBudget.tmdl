@@ -45,6 +45,7 @@ table FactBudget
 
 	column BudgetCost
 		dataType: double
+		isHidden
 		formatString: "$"#,##0
 		lineageTag: f2f6b4cb-0eb5-4d5c-98da-02f1acd4d004
 		summarizeBy: sum
