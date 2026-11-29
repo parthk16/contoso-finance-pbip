@@ -145,6 +145,109 @@ table _Measures
 		displayFolder: 05 Ratios
 		lineageTag: 342dc5f5-d627-4a64-bf8d-64444e8174fa
 
+	/// A progress bar showing sales against target: green at or above target, amber from 90 percent, red below.
+	measure 'Budget Progress SVG' = SvgProgressBar ( [Total Sales], [Budget Sales] )
+		displayFolder: 03 Variance
+		lineageTag: 0eb41bf4-0628-446b-aa00-0f76fc15d928
+		dataCategory: ImageUrl
+
+	/// A small line chart of the last twelve months of sales, ending at the last month that has sales, with a dot on the final month.
+	measure 'Sales Sparkline SVG' =
+			// Twelve-month sparkline of Total Sales, ending at the last month that has
+			// sales rather than the last month on the calendar. Returned as a data URI;
+			// data category is Image URL.
+			//
+			// Geometry: 120 x 30 box, 3px padding left and right, 4px top and bottom,
+			// so the end dot is never clipped by the edge of the box.
+			VAR BoxW = 120
+			VAR BoxH = 30
+			VAR PadX = 3
+			VAR PadY = 4
+			VAR PlotW = BoxW - 2 * PadX
+			VAR PlotH = BoxH - 2 * PadY
+			//
+			// Anchored on the fact table, not the calendar. MAX ( 'Date'[Date] ) would
+			// return the last date in the date filter, which for a full-year selection is
+			// 31 December and trails months with no actuals yet - drawing a cliff to zero
+			// that reads as a collapse rather than as missing data.
+			VAR LastD = MAX ( FactSales[OrderDate] )
+			VAR WindowEnd = EOMONTH ( LastD, 0 )
+			VAR WindowStart = EOMONTH ( LastD, -12 ) + 1
+			VAR BaseSeq = YEAR ( WindowStart ) * 12 + MONTH ( WindowStart )
+			//
+			// REMOVEFILTERS ( 'Date' ) so the window can look back beyond whatever month
+			// the visual is on. Every other filter, such as category, is left intact.
+			VAR MonthsInWindow =
+			    CALCULATETABLE (
+			        SUMMARIZE ( 'Date', 'Date'[Year], 'Date'[Month Number] ),
+			        REMOVEFILTERS ( 'Date' ),
+			        'Date'[Date] >= WindowStart,
+			        'Date'[Date] <= WindowEnd
+			    )
+			//
+			// COALESCE to 0 covers any gap month inside the window. A blank would be
+			// skipped by MINX and then evaluate as ( BLANK - MinV ), landing outside the
+			// 0-30 box and being clipped away. Zero is also the truthful value.
+			VAR Points =
+			    ADDCOLUMNS (
+			        MonthsInWindow,
+			        "@Idx", ( 'Date'[Year] * 12 + 'Date'[Month Number] ) - BaseSeq,
+			        "@Sales", COALESCE ( CALCULATE ( [Total Sales] ), 0 )
+			    )
+			VAR MinV = MINX ( Points, [@Sales] )
+			VAR MaxV = MAXX ( Points, [@Sales] )
+			VAR Rng = MaxV - MinV
+			VAR LastIdx = MAXX ( Points, [@Idx] )
+			VAR Steps = MAX ( LastIdx, 1 )
+			//
+			// FORMAT is given an explicit en-US locale so the decimal separator is always
+			// a dot. A comma would split each coordinate pair and corrupt the polyline.
+			VAR PointList =
+			    CONCATENATEX (
+			        Points,
+			        FORMAT ( PadX + DIVIDE ( [@Idx] * PlotW, Steps ), "0.0", "en-US" )
+			            & ","
+			            & FORMAT (
+			                IF ( Rng = 0, PadY + PlotH / 2, PadY + ( 1 - DIVIDE ( [@Sales] - MinV, Rng ) ) * PlotH ),
+			                "0.0", "en-US"
+			              ),
+			        " ",
+			        [@Idx], ASC
+			    )
+			VAR LastVal = MAXX ( FILTER ( Points, [@Idx] = LastIdx ), [@Sales] )
+			VAR LastX = FORMAT ( PadX + DIVIDE ( LastIdx * PlotW, Steps ), "0.0", "en-US" )
+			VAR LastY =
+			    FORMAT (
+			        IF ( Rng = 0, PadY + PlotH / 2, PadY + ( 1 - DIVIDE ( LastVal - MinV, Rng ) ) * PlotH ),
+			        "0.0", "en-US"
+			    )
+			//
+			// Single quotes on every attribute, and rgb() rather than hex: a "#" would
+			// terminate the data URI and the image would silently fail to render.
+			VAR Svg =
+			    "data:image/svg+xml;utf8,"
+			        & "<svg xmlns='http://www.w3.org/2000/svg' width='120' height='30' viewBox='0 0 120 30'>"
+			        & "<polyline points='" & PointList & "' fill='none' stroke='rgb(29,81,133)' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/>"
+			        & "<circle cx='" & LastX & "' cy='" & LastY & "' r='2.5' fill='rgb(13,153,255)'/>"
+			        & "</svg>"
+			RETURN
+			    IF ( ISBLANK ( LastD ) || MaxV = 0, BLANK (), Svg )
+		displayFolder: 04 Time Intelligence
+		lineageTag: 1c64ec34-3540-42fa-8f04-12c15d3777e8
+		dataCategory: ImageUrl
+
+	/// A progress bar showing gross margin against a 35 percent target: green at or above it, amber from 90 percent of it, red below.
+	measure 'Margin Progress SVG' =
+			// Gross margin against a 35%25 target. The bar shows progress toward the
+			// target, so the label reads percent of target, not the margin itself:
+			// a 32.2%25 margin against a 35%25 target renders as 92.0%25.
+			VAR MarginTarget = 0.35
+			RETURN
+			    SvgProgressBar ( [Gross Margin %], MarginTarget )
+		displayFolder: 01 Sales
+		lineageTag: 99344c8c-a276-4b0c-97a2-b13b203e2263
+		dataCategory: ImageUrl
+
 	column Value
 		isHidden
 		lineageTag: 5e872aa8-1ff0-4bbe-bfb3-24da4f260e20

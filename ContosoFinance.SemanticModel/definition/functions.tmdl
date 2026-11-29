@@ -18,3 +18,38 @@ function SafeRatio =
 		        DIVIDE ( numerator, denominator )
 	lineageTag: 97b10d56-e196-4749-a016-2e728b43b27e
 
+/// An SVG progress bar of a value against a target, as a data URI. Green at or above target, amber from 90 percent, red below.
+function SvgProgressBar =
+		/// Returns an SVG progress bar of actual against target, as a data URI string.
+		/// Green at or above 100%25 of target, amber from 90%25, red below. The fill is
+		/// capped at 100%25 so an overshoot draws a full bar rather than overflowing.
+		/// Returns BLANK when target is zero or blank, so a missing target is not
+		/// reported as a miss.
+		/// actual: the actual figure, for example Total Sales. Named actual rather than
+		/// value because value is reserved by the DAX VALUE function.
+		/// target: the figure to compare it against, for example Budget Sales.
+		( actual : NUMERIC, target : NUMERIC ) =>
+		    VAR Pct = DIVIDE ( actual, target )
+		    VAR TrackW = 140
+		    VAR FillW = ROUND ( TrackW * MIN ( Pct, 1 ), 0 )
+		    VAR FillColour =
+		        SWITCH (
+		            TRUE (),
+		            Pct >= 1,   "rgb(16,124,65)",
+		            Pct >= 0.9, "rgb(255,192,0)",
+		            "rgb(192,32,32)"
+		        )
+		    VAR Label = FORMAT ( Pct * 100, "0.0", "en-US" ) & "%25"
+		    VAR Svg =
+		        "data:image/svg+xml;utf8,"
+		            & "<svg xmlns='http://www.w3.org/2000/svg' width='200' height='24' viewBox='0 0 200 24'>"
+		            & "<rect x='0' y='6' width='" & TrackW & "' height='12' rx='6' fill='rgb(165,165,165)'/>"
+		            & "<rect x='0' y='6' width='" & FillW & "' height='12' rx='6' fill='" & FillColour & "'/>"
+		            & "<text x='148' y='17' font-family='Roboto, Segoe UI, sans-serif' font-size='11' fill='rgb(29,81,133)'>"
+		            & Label
+		            & "</text>"
+		            & "</svg>"
+		    RETURN
+		        IF ( ISBLANK ( target ) || target = 0, BLANK (), Svg )
+	lineageTag: 679ebb1d-48fd-4192-a094-0ed31ac0adf7
+
