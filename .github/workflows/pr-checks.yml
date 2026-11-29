@@ -1,0 +1,162 @@
+# Pull request checks for the ContosoFinance PBIP project.
+#
+#   1. pbir-validate  - PBIR report files, Microsoft powerbi-report-author CLI   (always)
+#   2. model-bpa      - Best Practice Analyzer on the TMDL model, Tabular Editor 2 CLI (always)
+#   3. dax-tests      - DAXQueries/Tests.dax against a deployed test model        (only when configured)
+#
+# Any error fails the job, and a failed job fails the PR check.
+# No static credentials: the DAX test job signs in to Entra ID through GitHub OIDC.
+
+name: PR checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  pbir-validate:
+    name: Validate PBIR report
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # 0.x CLI: its command surface can change between versions, so pin it exactly.
+      PBIR_CLI_VERSION: 0.5.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Power BI report authoring CLI
+        run: npm install --global "@microsoft/powerbi-report-authoring-cli@${PBIR_CLI_VERSION}"
+
+      - name: Validate ContosoFinance.Report
+        shell: bash
+        run: |
+          set +e
+          powerbi-report-author validate ContosoFinance.Report --pretty > pbir-validate.json
+          cli_exit=$?
+          set -e
+          cat pbir-validate.json
+
+          # Judge the JSON result, not only the exit code.
+          result=$(jq -r '.data.result // "unknown"' pbir-validate.json)
+          errors=$(jq -r '.data.errorCount // 0' pbir-validate.json)
+
+          # Turn each diagnostic into a PR annotation on the offending file.
+          jq -r '
+            .data.diagnostics // {} | to_entries[] | .key as $code | .value as $d
+            | $d.items[]
+            | "::\(if $d.severity == "error" then "error" else "warning" end) file=\(.file // "" | sub("^.*?ContosoFinance\\.Report"; "ContosoFinance.Report") | gsub("\\\\"; "/")),title=\($code)::\(.message | split("\n")[0] | .[0:300])"
+          ' pbir-validate.json || true
+
+          echo "result=$result errors=$errors cli_exit=$cli_exit"
+          if [ "$result" = "failed" ] || [ "$result" = "unknown" ] || [ "$errors" -gt 0 ] || [ "$cli_exit" -ne 0 ]; then
+            echo "::error::PBIR validation failed ($errors error(s))."
+            exit 1
+          fi
+
+  model-bpa:
+    name: Best Practice Analyzer (Tabular Editor 2)
+    runs-on: windows-latest  # TE2 is a .NET Framework app and runs only on Windows
+    timeout-minutes: 15
+    env:
+      # Set these as repository variables (Settings > Secrets and variables > Actions > Variables).
+      TE2_VERSION: ${{ vars.TE2_VERSION }}          # TE2 release tag, e.g. the version you run locally
+      TE2_SHA256: ${{ vars.TE2_SHA256 }}            # optional: SHA-256 of TabularEditor.Portable.zip
+      BPA_RULES_REF: ${{ vars.BPA_RULES_REF }}      # commit SHA in microsoft/Analysis-Services (if rules aren't vendored)
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download Tabular Editor 2 (portable)
+        shell: pwsh
+        run: |
+          if (-not $env:TE2_VERSION) {
+            Write-Output "::error::Set the TE2_VERSION repository variable to a Tabular Editor 2 release tag."
+            exit 1
+          }
+          $zip = "$env:RUNNER_TEMP\TabularEditor.Portable.zip"
+          $url = "https://github.com/TabularEditor/TabularEditor/releases/download/$env:TE2_VERSION/TabularEditor.Portable.zip"
+          Invoke-WebRequest -Uri $url -OutFile $zip
+          if ($env:TE2_SHA256) {
+            $actual = (Get-FileHash $zip -Algorithm SHA256).Hash
+            if ($actual -ne $env:TE2_SHA256.ToUpper()) {
+              Write-Output "::error::TabularEditor.Portable.zip checksum mismatch ($actual)."
+              exit 1
+            }
+          }
+          Expand-Archive $zip -DestinationPath "$env:RUNNER_TEMP\TE2"
+
+      - name: Get BPA rules
+        shell: pwsh
+        run: |
+          # Prefer a rules file kept in the repo, so rule changes go through review.
+          $vendored = ".github/bpa/BPARules.json"
+          $rules = "$env:RUNNER_TEMP\BPARules.json"
+          if (Test-Path $vendored) {
+            Copy-Item $vendored $rules
+            Write-Output "Using vendored rules: $vendored"
+          } elseif ($env:BPA_RULES_REF) {
+            $url = "https://raw.githubusercontent.com/microsoft/Analysis-Services/$env:BPA_RULES_REF/BestPracticeRules/BPARules.json"
+            Invoke-WebRequest -Uri $url -OutFile $rules
+            Write-Output "Using Microsoft BPA rules at $env:BPA_RULES_REF"
+          } else {
+            Write-Output "::error::Add .github/bpa/BPARules.json, or set the BPA_RULES_REF repository variable to a microsoft/Analysis-Services commit SHA."
+            exit 1
+          }
+
+      - name: Run BPA on the TMDL model
+        shell: pwsh
+        run: |
+          $te    = "$env:RUNNER_TEMP\TE2\TabularEditor.exe"
+          $model = "ContosoFinance.SemanticModel\definition\database.tmdl"
+          $log   = "$env:RUNNER_TEMP\bpa.log"
+
+          # -A <rules>: run the Best Practice Analyzer with this rules file.
+          # -G: write findings as GitHub Actions workflow commands (::error / ::warning).
+          $p = Start-Process -FilePath $te -Wait -NoNewWindow -PassThru `
+                 -ArgumentList "`"$model`"", "-A", "`"$env:RUNNER_TEMP\BPARules.json`"", "-G" `
+                 -RedirectStandardOutput $log
+          Get-Content $log   # echoing the -G output is what creates the PR annotations
+
+          # Fail on any error-level finding, or on a TE2 failure (e.g. the model didn't load).
+          $errors = @(Select-String -Path $log -Pattern '^::error').Count
+          Write-Output "BPA error-level findings: $errors; TabularEditor exit code: $($p.ExitCode)"
+          if ($errors -gt 0 -or $p.ExitCode -ne 0) { exit 1 }
+
+  dax-tests:
+    name: DAX tests (Tests.dax)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    # Run only when a test model is configured, and only for PRs from this repo:
+    # fork PRs get no OIDC token and must not reach the tenant.
+    if: >-
+      vars.TEST_WORKSPACE_NAME != '' && vars.TEST_MODEL_NAME != '' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    permissions:
+      contents: read
+      id-token: write  # lets azure/login exchange a GitHub OIDC token for an Entra ID token
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sign in to Entra ID (OIDC, no secret)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          allow-no-subscriptions: true
+
+      - name: Run Tests.dax over XMLA
+        shell: pwsh
+        env:
+          TEST_WORKSPACE_NAME: ${{ vars.TEST_WORKSPACE_NAME }}
+          TEST_MODEL_NAME: ${{ vars.TEST_MODEL_NAME }}
+          ADOMD_VERSION: ${{ vars.ADOMD_VERSION }}
+        run: ./.github/scripts/run-dax-tests.ps1 -QueryFile ContosoFinance.SemanticModel/DAXQueries/Tests.dax
