@@ -485,6 +485,16 @@ table _Measures
 		displayFolder: 07 CFO Report
 		lineageTag: ba01e8fe-d698-4493-b389-2fe4fdb6dbe1
 
+	/// Discounts given as a share of sales at list price (quantity times unit price). Weighted by order value, so large orders count more than small ones.
+	measure 'Discount %' =
+			VAR ListSales =
+			    SUMX ( FactSales, FactSales[Quantity] * FactSales[UnitPrice] )
+			RETURN
+			    SafeRatio ( ListSales - [Total Sales], ListSales )
+		formatString: 0.0%
+		displayFolder: 01 Sales
+		lineageTag: 98b8b265-65e9-4be7-9d64-1725a96b56f9
+
 	column Value
 		isHidden
 		lineageTag: 5e872aa8-1ff0-4bbe-bfb3-24da4f260e20
