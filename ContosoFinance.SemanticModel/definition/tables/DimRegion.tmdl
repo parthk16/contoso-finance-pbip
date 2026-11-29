@@ -2,6 +2,7 @@
 table DimRegion
 	lineageTag: e2b7246c-a173-4973-bf47-3c02f4cbe139
 
+	/// Primary key. Joins FactSales[RegionKey] and FactBudget[RegionKey]. Hidden from reports.
 	column RegionKey
 		dataType: int64
 		isHidden

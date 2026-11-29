@@ -2,6 +2,7 @@
 table DimProduct
 	lineageTag: 9c503da8-22b2-4d97-96b8-d6d913f0e705
 
+	/// Primary key. Joins FactSales[ProductKey]. Hidden from reports.
 	column ProductKey
 		dataType: int64
 		isHidden

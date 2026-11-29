@@ -14,6 +14,7 @@ table FactBudget
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Foreign key to DimRegion[RegionKey]. Hidden from reports.
 	column RegionKey
 		dataType: int64
 		isHidden

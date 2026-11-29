@@ -23,6 +23,7 @@ table FactSales
 
 		annotation UnderlyingDateTimeDataType = Date
 
+	/// Foreign key to DimCustomer[CustomerKey]. Hidden from reports.
 	column CustomerKey
 		dataType: int64
 		isHidden
@@ -33,6 +34,7 @@ table FactSales
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Foreign key to DimProduct[ProductKey]. Hidden from reports.
 	column ProductKey
 		dataType: int64
 		isHidden
@@ -43,6 +45,7 @@ table FactSales
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Foreign key to DimRegion[RegionKey]. Hidden from reports.
 	column RegionKey
 		dataType: int64
 		isHidden

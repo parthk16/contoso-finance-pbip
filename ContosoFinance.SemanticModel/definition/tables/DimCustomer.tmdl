@@ -2,6 +2,7 @@
 table DimCustomer
 	lineageTag: 6ef25a42-63a0-4717-9c87-14eb0a6fd277
 
+	/// Primary key. Joins FactSales[CustomerKey]. Hidden from reports.
 	column CustomerKey
 		dataType: int64
 		isHidden
