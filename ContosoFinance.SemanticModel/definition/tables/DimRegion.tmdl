@@ -1,3 +1,4 @@
+/// One row per sales region, each rolling up into a wider area for reporting.
 table DimRegion
 	lineageTag: e2b7246c-a173-4973-bf47-3c02f4cbe139
 
@@ -12,6 +13,7 @@ table DimRegion
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The short code identifying this sales region in the source system.
 	column RegionCode
 		dataType: string
 		lineageTag: 886460b3-17d4-4479-b3c0-7ad8417f96fb
@@ -20,6 +22,7 @@ table DimRegion
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The sales region's name. This is the field most reports break down by.
 	column RegionName
 		dataType: string
 		lineageTag: 92352df9-b75a-4b3a-b999-76d2b1649a3c
@@ -28,6 +31,7 @@ table DimRegion
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The wider geography this region rolls up into.
 	column Area
 		dataType: string
 		lineageTag: 659ac3c8-0b65-4ee7-9fc9-e27245481ebb

@@ -1,3 +1,4 @@
+/// Actual sales, one row per order line, holding the revenue and cost of goods.
 table FactSales
 	lineageTag: 6bb6d844-9163-45a5-a53e-3b876c8bff9f
 
@@ -86,6 +87,7 @@ table FactSales
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Revenue on one order line after discount. In reports use the Total Sales measure.
 	column SalesAmount
 		dataType: double
 		formatString: "$"#,##0
@@ -97,6 +99,7 @@ table FactSales
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// Cost of goods on one order line. In reports use the Total Cost measure.
 	column CostAmount
 		dataType: double
 		formatString: "$"#,##0

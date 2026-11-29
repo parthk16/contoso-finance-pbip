@@ -32,6 +32,7 @@ table 'Time Intelligence'
 		/// The selected measure over the trailing twelve months ending at the last date in context.
 		calculationItem 'Rolling 12M' = CALCULATE ( SELECTEDMEASURE (), DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -12, MONTH ) )
 
+	/// Pick a time calculation such as prior year or year to date to apply to any measure.
 	column Period
 		dataType: string
 		lineageTag: 05e91d3f-db1d-402d-af56-d5dfaddabb90

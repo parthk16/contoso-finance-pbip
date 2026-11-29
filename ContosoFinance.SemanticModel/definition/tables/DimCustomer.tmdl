@@ -1,3 +1,4 @@
+/// One row per customer, with the name, segment and location used to break down sales.
 table DimCustomer
 	lineageTag: 6ef25a42-63a0-4717-9c87-14eb0a6fd277
 
@@ -12,6 +13,7 @@ table DimCustomer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The short code identifying this customer in the source system.
 	column CustomerCode
 		dataType: string
 		lineageTag: 9cde9199-35b2-4e05-af3a-a99ece320e65
@@ -20,6 +22,7 @@ table DimCustomer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The customer's full name as it appears on invoices.
 	column CustomerName
 		dataType: string
 		lineageTag: 37f99404-4013-4aae-8238-b55aeda61960
@@ -28,6 +31,7 @@ table DimCustomer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The customer's size band: Enterprise, Mid Market or Small Business.
 	column Segment
 		dataType: string
 		lineageTag: f60e04ec-4c03-41b7-9cd0-fc07d46d23eb
@@ -36,6 +40,7 @@ table DimCustomer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The country the customer is based in.
 	column Country
 		dataType: string
 		lineageTag: 18c6eedc-b8d1-4b49-9a55-bd154cf82e57
@@ -44,6 +49,7 @@ table DimCustomer
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The city the customer is based in.
 	column City
 		dataType: string
 		lineageTag: 73c07114-ac3e-4b2f-933f-b4abd27041f3

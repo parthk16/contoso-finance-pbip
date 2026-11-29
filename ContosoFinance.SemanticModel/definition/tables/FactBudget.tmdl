@@ -1,3 +1,4 @@
+/// The sales budget, one row per month, region and product category.
 table FactBudget
 	lineageTag: 3ce65af7-5d4c-448b-9c78-60c3a361cf47
 
@@ -32,6 +33,7 @@ table FactBudget
 
 		annotation SummarizationSetBy = Automatic
 
+	/// Budgeted revenue for the month, region and category. In reports use the Budget Sales measure.
 	column BudgetSales
 		dataType: double
 		formatString: "$"#,##0

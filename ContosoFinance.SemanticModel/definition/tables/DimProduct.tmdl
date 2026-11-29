@@ -1,3 +1,4 @@
+/// One row per product, with its brand, subcategory, list price and standard cost.
 table DimProduct
 	lineageTag: 9c503da8-22b2-4d97-96b8-d6d913f0e705
 
@@ -12,6 +13,7 @@ table DimProduct
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The stock keeping unit code that uniquely identifies this product.
 	column SKU
 		dataType: string
 		lineageTag: d5aa48a4-ccbc-470a-a1bf-045bdb328476
@@ -20,6 +22,7 @@ table DimProduct
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The product's full name as sold to customers.
 	column ProductName
 		dataType: string
 		lineageTag: 10ae864a-1c5f-4a67-8752-8d15f4e355a2
@@ -28,6 +31,7 @@ table DimProduct
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The brand this product is sold under.
 	column Brand
 		dataType: string
 		lineageTag: d5ec7e0e-6218-4537-9e73-630f01c47970
@@ -36,6 +40,7 @@ table DimProduct
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The product family this item belongs to, one level below category.
 	column Subcategory
 		dataType: string
 		lineageTag: 62868833-3663-4fc1-9a97-16b246e6a47c
@@ -53,6 +58,7 @@ table DimProduct
 
 		annotation SummarizationSetBy = Automatic
 
+	/// The published price for one unit, before any discount is applied.
 	column ListPrice
 		dataType: double
 		formatString: "$"#,##0.00
@@ -64,6 +70,7 @@ table DimProduct
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	/// The expected cost to supply one unit. Used as the baseline for margin.
 	column StandardCost
 		dataType: double
 		formatString: "$"#,##0.00
