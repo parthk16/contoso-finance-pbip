@@ -1,18 +1,37 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
-  "name": "5bb526a6112e0361d47e",
+  "name": "92682300a80db9de4309",
   "position": {
-    "x": 10.475448168355417,
-    "y": 0,
-    "z": 0,
-    "height": 817.08495713172249,
-    "width": 1225.6274356975839,
-    "tabOrder": 0
+    "x": 0,
+    "y": 69,
+    "z": 1,
+    "height": 371,
+    "width": 647,
+    "tabOrder": 1
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Date"
+                    }
+                  },
+                  "Property": "Month"
+                }
+              },
+              "queryRef": "Date.Month",
+              "nativeQueryRef": "Month",
+              "active": true
+            }
+          ]
+        },
         "Rows": {
           "projections": [
             {
@@ -42,39 +61,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Total Sales"
+                  "Property": "Customers Above Average"
                 }
               },
-              "queryRef": "_Measures.Total Sales",
-              "nativeQueryRef": "Total Sales"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Budget Sales"
-                }
-              },
-              "queryRef": "_Measures.Budget Sales",
-              "nativeQueryRef": "Budget Sales"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Budget Variance %"
-                }
-              },
-              "queryRef": "_Measures.Budget Variance %",
-              "nativeQueryRef": "Budget Variance %"
+              "queryRef": "_Measures.Customers Above Average",
+              "nativeQueryRef": "Customers Above Average"
             }
           ]
         }
@@ -85,7 +76,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "7bf6b25897f2a2a5c310",
+        "name": "d19bf1f716de1182c4ed",
         "field": {
           "Column": {
             "Expression": {
@@ -99,21 +90,21 @@
         "type": "Categorical"
       },
       {
-        "name": "06d837c280b119ad37b8",
+        "name": "5ec3c42b5c7e3b63e3dc",
         "field": {
-          "Measure": {
+          "Column": {
             "Expression": {
               "SourceRef": {
-                "Entity": "_Measures"
+                "Entity": "Date"
               }
             },
-            "Property": "Total Sales"
+            "Property": "Month"
           }
         },
-        "type": "Advanced"
+        "type": "Categorical"
       },
       {
-        "name": "11dd970539e490c2cc34",
+        "name": "239cb6cba81d1a40c55d",
         "field": {
           "Measure": {
             "Expression": {
@@ -121,21 +112,7 @@
                 "Entity": "_Measures"
               }
             },
-            "Property": "Budget Sales"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "97935f2145015d15c6e2",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "_Measures"
-              }
-            },
-            "Property": "Budget Variance %"
+            "Property": "Customers Above Average"
           }
         },
         "type": "Advanced"

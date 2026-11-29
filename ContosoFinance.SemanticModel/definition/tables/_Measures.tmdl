@@ -104,6 +104,46 @@ table _Measures
 		displayFolder: 05 Ratios
 		lineageTag: 1d27b11e-dd06-40a3-96d0-5414c6467d6b
 
+	/// Count of customers whose sales exceed the average sales per customer across all customers.
+	measure 'Customers Above Average' =
+			// Count of customers whose sales exceed the average sales per customer.
+			//
+			// Threshold set: all customers, ignoring any filter on DimCustomer.
+			// The CALCULATETABLE wraps the WHOLE ADDCOLUMNS, not just VALUES, so
+			// ALL ( DimCustomer ) also applies while each customer's sales are computed.
+			// This matters because context transition over a DimCustomer row overrides
+			// filters on DimCustomer columns, whereas transition over FactSales[CustomerKey]
+			// does not - wrapping only VALUES leaves a Segment filter active and inflates
+			// the threshold.
+			VAR AllCustomerSales =
+			    CALCULATETABLE (
+			        ADDCOLUMNS (
+			            VALUES ( FactSales[CustomerKey] ),
+			            "@Sales", CALCULATE ( SUM ( FactSales[SalesAmount] ) )
+			        ),
+			        ALL ( DimCustomer )
+			    )
+			//
+			// Computed once from that table rather than re-derived inside the filter.
+			// AVERAGEX ignores BLANK, so the denominator is customers with sales in
+			// this cell - matching the original.
+			VAR AvgSales = AVERAGEX ( AllCustomerSales, [@Sales] )
+			//
+			// Count set: only customers visible in the current filter context,
+			// mirroring FILTER ( DimCustomer, ... ) in the original.
+			VAR VisibleCustomers = VALUES ( FactSales[CustomerKey] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            AllCustomerSales,
+			            [@Sales] > AvgSales
+			                && FactSales[CustomerKey] IN VisibleCustomers
+			        )
+			    )
+		formatString: #,##0
+		displayFolder: 05 Ratios
+		lineageTag: 342dc5f5-d627-4a64-bf8d-64444e8174fa
+
 	column Value
 		isHidden
 		lineageTag: 5e872aa8-1ff0-4bbe-bfb3-24da4f260e20
