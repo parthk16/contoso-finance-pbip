@@ -248,6 +248,108 @@ table _Measures
 		lineageTag: 99344c8c-a276-4b0c-97a2-b13b203e2263
 		dataCategory: ImageUrl
 
+	/// A self-contained HTML KPI card for the HTML Content visual, showing sales, variance to budget, margin and orders.
+	measure 'Executive KPI Card HTML' =
+			// Executive KPI card for the HTML Content visual.
+			// Every rule is inline on its element: no <style> block, no CSS classes,
+			// no <script>, no external fonts or images.
+			//
+			// Every HTML attribute uses single quotes, so nothing needs DAX escaping, and
+			// the font stack is written unquoted for the same reason. Variable names are
+			// deliberately verbose: Value, Status and Html are all reserved in DAX and are
+			// rejected as variable names.
+			VAR SalesVal = [Total Sales]
+			VAR BudgetVal = [Budget Sales]
+			VAR PctOfTarget = DIVIDE ( SalesVal, BudgetVal )
+			VAR VariancePctVal = [Budget Variance %]
+			VAR MarginPct = [Gross Margin %]
+			VAR OrderCount = [Orders]
+			VAR HasNoTarget = ISBLANK ( BudgetVal ) || BudgetVal = 0
+			//
+			// Performance colour drives the accent bar, the arrow and the badge tint.
+			VAR AccentHex =
+			    SWITCH (
+			        TRUE (),
+			        HasNoTarget,        "#A5A5A5",
+			        PctOfTarget >= 1,   "#0D99FF",
+			        PctOfTarget >= 0.9, "#FFC000",
+			        "#ED7D31"
+			    )
+			VAR AccentTriplet =
+			    SWITCH (
+			        TRUE (),
+			        HasNoTarget,        "165,165,165",
+			        PctOfTarget >= 1,   "13,153,255",
+			        PctOfTarget >= 0.9, "255,192,0",
+			        "237,125,49"
+			    )
+			VAR BadgeLabel =
+			    SWITCH (
+			        TRUE (),
+			        HasNoTarget,        "NO TARGET",
+			        PctOfTarget >= 1,   "ON TRACK",
+			        PctOfTarget >= 0.9, "AT RISK",
+			        "BEHIND"
+			    )
+			//
+			// Compact hero figure: 148290399 renders as $148.3M.
+			VAR HeroLabel =
+			    SWITCH (
+			        TRUE (),
+			        ABS ( SalesVal ) >= 1000000000, FORMAT ( SalesVal / 1000000000, "$#,##0.0", "en-US" ) & "B",
+			        ABS ( SalesVal ) >= 1000000,    FORMAT ( SalesVal / 1000000, "$#,##0.0", "en-US" ) & "M",
+			        ABS ( SalesVal ) >= 1000,       FORMAT ( SalesVal / 1000, "$#,##0.0", "en-US" ) & "K",
+			        FORMAT ( SalesVal, "$#,##0", "en-US" )
+			    )
+			VAR IsFavourable = NOT HasNoTarget && VariancePctVal >= 0
+			//
+			// Arrow is a CSS border triangle on a zero-sized box. No emoji, no glyph font.
+			VAR ArrowMarkup =
+			    IF (
+			        HasNoTarget,
+			        "",
+			        "<span style='display:inline-block;width:0;height:0;margin-right:8px;vertical-align:2px;border-left:5px solid transparent;border-right:5px solid transparent;"
+			            & IF ( IsFavourable, "border-bottom:8px solid ", "border-top:8px solid " )
+			            & AccentHex
+			            & "'></span>"
+			    )
+			//
+			// The per-cent sign is written as the HTML entity &#37;, and every CSS size is
+			// in px rather than a percentage, so the output contains no literal % anywhere
+			// and nothing depends on how the host treats one.
+			VAR VarianceLabel =
+			    IF (
+			        HasNoTarget,
+			        "no budget for this selection",
+			        IF ( IsFavourable, "+", "" ) & FORMAT ( VariancePctVal * 100, "0.0", "en-US" ) & "&#37;"
+			    )
+			VAR MarginLabel = IF ( ISBLANK ( MarginPct ), "&#8212;", FORMAT ( MarginPct * 100, "0.0", "en-US" ) & "&#37;" )
+			VAR OrdersLabel = IF ( ISBLANK ( OrderCount ), "&#8212;", FORMAT ( OrderCount, "#,##0", "en-US" ) )
+			//
+			VAR CardMarkup =
+			    "<div style='position:relative;box-sizing:border-box;width:420px;height:240px;padding:22px 26px 20px 30px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#232c3a,#121820);box-shadow:0 1px 2px rgba(0,0,0,0.40),0 10px 28px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.05);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#E8EDF4'>"
+			        & "<div style='position:absolute;left:0;top:0;width:5px;height:240px;background:" & AccentHex & "'></div>"
+			        & "<div style='position:absolute;right:22px;top:22px;padding:5px 11px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:1.4px;color:" & AccentHex & ";background:rgba(" & AccentTriplet & ",0.15);border:1px solid rgba(" & AccentTriplet & ",0.38)'>" & BadgeLabel & "</div>"
+			        & "<div style='font-size:11px;font-weight:600;letter-spacing:2.4px;color:#A5A5A5'>TOTAL SALES</div>"
+			        & "<div style='margin-top:10px;font-size:56px;font-weight:700;letter-spacing:-2px;line-height:1;color:#F7F9FC'>" & HeroLabel & "</div>"
+			        & "<div style='margin-top:16px;font-size:14px;font-weight:600;color:" & AccentHex & "'>" & ArrowMarkup & VarianceLabel & "<span style='margin-left:9px;font-weight:400;color:#8A94A6'>vs budget</span></div>"
+			        & "<div style='position:absolute;left:30px;right:26px;bottom:20px;display:flex;align-items:center'>"
+			            & "<div style='flex:1'>"
+			                & "<div style='font-size:10px;font-weight:600;letter-spacing:1.6px;color:#A5A5A5'>GROSS MARGIN</div>"
+			                & "<div style='margin-top:5px;font-size:17px;font-weight:600;color:#E8EDF4'>" & MarginLabel & "</div>"
+			            & "</div>"
+			            & "<div style='width:1px;height:32px;background:rgba(255,255,255,0.10);margin:0 20px'></div>"
+			            & "<div style='flex:1'>"
+			                & "<div style='font-size:10px;font-weight:600;letter-spacing:1.6px;color:#A5A5A5'>ORDERS</div>"
+			                & "<div style='margin-top:5px;font-size:17px;font-weight:600;color:#E8EDF4'>" & OrdersLabel & "</div>"
+			            & "</div>"
+			        & "</div>"
+			    & "</div>"
+			RETURN
+			    IF ( ISBLANK ( SalesVal ), BLANK (), CardMarkup )
+		displayFolder: 06 Cards
+		lineageTag: 8986a045-9b41-4532-b8d9-bc8361f601f2
+
 	column Value
 		isHidden
 		lineageTag: 5e872aa8-1ff0-4bbe-bfb3-24da4f260e20
