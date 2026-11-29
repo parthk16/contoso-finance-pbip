@@ -1,0 +1,8 @@
+/// Restricts all region-related data to the West region. Filters DimRegion; sales and budget follow through the relationships.
+role 'West Region Managers'
+	modelPermission: read
+
+	tablePermission DimRegion = 'DimRegion'[RegionName] = "West"
+
+	annotation PBI_Id = 7755ef7f424846a9b7836d6a4623b202
+

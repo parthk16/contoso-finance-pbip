@@ -24,6 +24,8 @@ ref table DimCategory
 ref table _Measures
 ref table 'Time Intelligence'
 
+ref role 'West Region Managers'
+
 ref cultureInfo en-US
 ref cultureInfo es-ES
 ref cultureInfo fr-FR
